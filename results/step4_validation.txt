@@ -33,3 +33,4 @@ C4 Mn3NiN (P ≤ 0.28 GPa, ±20 %): FAIL
 measured ΔS_t(P) on cooling (Fig. 3(b)): 0.00 GPa: 43.1, 0.11 GPa: 39.6, 0.14 GPa: 43.2, 0.19 GPa: 38.8, 0.24 GPa: 38.0, 0.28 GPa: 41.8, 0.34 GPa: 38.3, 0.37 GPa: 34.1, 0.40 GPa: 35.0, 0.48 GPa: 35.8, 0.56 GPa: 34.4
 
 GO/NO-GO: FeRh FAIL; Mn3NiN C4 FAIL
+Isentrope solutions: 60,020, all bracketed; max |entropy-balance residual| = 1.9e-10 J/kg/K

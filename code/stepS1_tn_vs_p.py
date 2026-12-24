@@ -3,7 +3,11 @@
 Plotted as ΔT_N(P) = T_N(P) - T_N(0), so that sources with different T_N(0) can be compared.
   - Browne et al. 1971 (classic, CrN0.997): 0.735 K/kbar (warming), 0.747 K/kbar (cooling), to 0.4 GPa.
   - Chaussy et al. 1971: 0.9 K/kbar, quoted without a pressure range (drawn to 0.4 GPa, dashed beyond).
-  - Rivadulla et al. 2009 as replotted by Shulumba et al. 2014: ≈7.8 K/GPa over 0.25-1.78 GPa.
+  - Rivadulla et al. 2009, Fig. 4: six T_N(P) points over 0.03-0.98 GPa (T_N 286.89-294.34 K, as measured
+    in reviews/verify_citations_2026-12-10.md). Least-squares slope 7.97 K/GPa (T_N(0) = 286.65 K,
+    d ln T_N/dP = 2.78e-2 /GPa; the paper states 2.77e-2), drawn over 0-0.98 GPa. The former
+    "replot" (Shulumba et al. 2014, Fig. 5, 0.25-1.78 GPa) is no longer drawn: Rivadulla measured
+    nothing above 0.98 GPa.
   - High-pressure-synthesized family (T_N(0) ≈ 240 K; Wang 2012, Yan 2020): ≈11-14 K/GPa (excluded).
   - Prior (step 3, wide): a0 = 9.0 ±10 %, b in [-0.8, 1.2] K/GPa², mean slope over 0-1.8 GPa in [6.5, 11].
 """
@@ -29,8 +33,9 @@ ax.plot(p4, 7.35 * p4, "-", color="tab:orange", lw=1.4, label="Browne 1971 (warm
 ax.plot(p4, 7.47 * p4, "-", color="tab:orange", lw=0.8)
 ax.plot(p4, 9.0 * p4, "-", color="k", lw=1.4, label="Chaussy 1971 (quoted)")
 ax.plot(P[P >= 0.4], 9.0 * P[P >= 0.4], "--", color="k", lw=0.8)
-pr = P[(P >= 0.25) & (P <= 1.78)]
-ax.plot(pr, 7.8 * pr, "-", color="tab:green", lw=1.4, label="Rivadulla 2009 (replot)")
+RIV_SLOPE, RIV_PMAX = 7.97, 0.98  # K/GPa, GPa: fit to Rivadulla et al. 2009 Fig. 4 (see docstring)
+pr = np.linspace(0.0, RIV_PMAX, 99)
+ax.plot(pr, RIV_SLOPE * pr, "-", color="tab:green", lw=1.4, label="Rivadulla 2009")
 ax.plot(P, 11 * P, ":", color="gray", lw=1.0, label=r"HP-synthesized, 11–14 K GPa$^{-1}$")
 ax.plot(P, 14 * P, ":", color="gray", lw=1.0)
 ax.set_xlabel("pressure (GPa)"); ax.set_ylabel(r"$\Delta T_\mathrm{N}$ (K)")

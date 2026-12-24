@@ -37,3 +37,4 @@ CAVEATS: single-domain/textured sample assumed (polycrystal averaging lowers dT_
 the a/b axes comes from the 88.3° distortion geometry plus Browne's stress-cooling domain selection; the
 mechanical strength and fatigue of bulk CrN under ~0.3-0.5 GPa cyclic stress are unverified. Model-free
 Clausius–Clapeyron only: no microscopic model is used.
+Isentrope solutions: 9,010,000, all bracketed; max |entropy-balance residual| = 1.5e-09 J/kg/K

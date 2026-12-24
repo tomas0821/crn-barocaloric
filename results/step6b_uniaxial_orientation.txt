@@ -1,0 +1,88 @@
+Step 6b — uniaxial stress: orientation, polycrystal and variant selection (Clausius–Clapeyron only)
+dT_N/dσ = V_m·|n·E·n|/ΔS_t, V_m = 10.7435 cm^3/mol; six variants (c ∥ cube axis, a, b ∥ face diagonals)
+Transformation strain on ordering (a, b, c): Browne (-1.60, +1.30, -0.25) %, ΔS_t 8.58 J/mol/K;
+  Chaussy f·(-1.48, +1.56, -0.08) % + ΔV/3V (ΔV/V = -0.6 %), f = 0.797-0.899 (|ε_a| 1.38-1.53 %, as step 6; central f 0.85), ΔS_t 6.80 J/mol/K
+Hydrostatic, measured: Browne 7.35 (warming) / 7.47 (cooling) K/GPa; Chaussy 9.0 K/GPa; classic range 7.4-9 K/GPa
+
+1. Single domain, best (most contracting) variant, stress along n:
+   <110>: Browne strain -1.600 % ->  20.0 K/GPa | Chaussy strain -1.458 % (-1.380 to -1.530 %) ->  23.0 K/GPa (21.8-24.2)
+   <111>: Browne strain -1.150 % ->  14.4 K/GPa | Chaussy strain -1.061 % (-1.008 to -1.111 %) ->  16.8 K/GPa (15.9-17.5)
+   <100>: Browne strain -0.250 % ->   3.1 K/GPa | Chaussy strain -0.268 % (-0.264 to -0.272 %) ->   4.2 K/GPa (4.2-4.3)
+   <110> selects a ∥ σ (b along the perpendicular face diagonal, as Browne's X-ray analysis found);
+   <100> selects c ∥ σ; <111> selects a variant with a at 35.3° to σ.
+   Step 6 Monte-Carlo priors (Chaussy ΔS_t 6.30-7.00, |ε_a| 1.38-1.53 %; Browne ΔS_t 8.20-8.90, |ε_a| 1.55-1.65 %):
+   Chaussy median (68 %) K/GPa: <110> 23.5 (22.5-24.6); <111> 17.1 (16.4-17.9); <100> 4.3 (4.2-4.5)
+   Browne  median (68 %) K/GPa: <110> 20.1 (19.5-20.8); <111> 14.4 (14.0-14.9); <100> 3.1 (3.0-3.2)
+   check: <110> medians 23.5 / 20.1 K/GPa vs step 6 23.5 / 20.1 -> reproduced
+
+2. Random polycrystal, uniform stress (Sachs), ideal variant selection in every grain (400,000 random grain orientations):
+   Browne      : grain-mean slope  15.3 K/GPa (median 16.1; grain 10-90 %: 9.8-19.2; range 3.1-20.0); mean axial strain -1.222 %; 5 % of grains below the hydrostatic 7.35 K/GPa
+   Chaussy     : grain-mean slope  17.7 K/GPa (median 18.6; grain 10-90 %: 11.6-22.1; range 4.2-23.0); mean axial strain -1.122 %; 5 % of grains below the hydrostatic 9 K/GPa
+   Chaussy low : grain-mean slope  16.8 K/GPa (median 17.7; grain 10-90 %: 11.1-20.9; range 4.2-21.8); mean axial strain -1.065 %; 5 % of grains below the hydrostatic 9 K/GPa
+   Chaussy high: grain-mean slope  18.6 K/GPa (median 19.5; grain 10-90 %: 12.1-23.2; range 4.3-24.2); mean axial strain -1.175 %; 4 % of grains below the hydrostatic 9 K/GPa
+   This is an UPPER bound for a real polycrystal: each grain is assumed to see the applied stress and to
+   switch freely to its best variant. Grain-to-grain constraint (strain compatibility) opposes the shape
+   change and lowers the effective slope.
+
+3. No variant selection (equal variant populations): the six variants average to the isotropic ΔV/3V,
+   so only the volume part couples, for any orientation and for any texture:
+   Browne : ΔV/3V = -0.183 % -> 2.30 K/GPa = 1/3 of the Clausius–Clapeyron hydrostatic 6.89 K/GPa (measured 7.35-7.47 K/GPa)
+   Chaussy: ΔV/3V = -0.200 % -> 3.16 K/GPa = 1/3 of the Clausius–Clapeyron hydrostatic 9.48 K/GPa (measured 9 K/GPa)
+   Without domain selection uniaxial stress couples about three times more weakly than pressure: the whole
+   advantage of stress comes from selecting the variant whose a axis lies along σ.
+
+4. Response, grain-averaged: each grain's ΔS_rev(T, σ) (cross-branch, code/baro.py, its own slope, the same σ
+   and h, lattice α_V/3) averaged over 40 equal-probability grain classes of the Sachs distribution; then
+   onset (1 %), σ50, σ90 [GPa], peak |ΔS_rev| [J/kg/K] and peak ΔT_rev [K] at 0.5 GPa of the AVERAGED response.
+   (check: a one-grain average reproduces baro.Baro.summary exactly)
+   Chaussy central inputs (B1 shape, ΔS_t 6.80 J/mol/K, f 0.85, h 3.5 K, σ_TN 0):
+     case                                              slope K/GPa  onset    σ50    σ90  |ΔS|0.5  ΔT0.5
+     hydrostatic pressure (reference, full α_V)               9.00   0.40   0.89   >1.5     15.1   0.96
+     single domain, σ ∥ <110>                                23.04   0.16   0.35   1.12     72.0   6.84
+     single domain, σ ∥ <111>                                16.77   0.22   0.48   >1.5     55.3   4.19
+     single domain, σ ∥ <100>                                 4.23   0.85   1.89     >3      0.6   0.24
+     random polycrystal, ideal selection (Sachs)        mean 17.73   0.18   0.48   >1.5     54.5   5.16
+     no variant selection (ΔV/3V only)                        3.16   1.14   2.53     >3      0.6   0.24
+     -> polycrystal vs <110> single domain: σ50 0.35 -> 0.48 GPa (x1.37); |ΔS_rev| at 0.5 GPa 72.0 -> 54.5 J/kg/K; ΔT_rev at 0.5 GPa 6.8 -> 5.2 K; slope giving the same σ50 in a single domain ≈ 16.8 K/GPa
+   Browne central inputs (B1 shape moved to 287 K, ΔS_t 8.58 J/mol/K, h 1.85 K, σ_TN 0):
+     case                                              slope K/GPa  onset    σ50    σ90  |ΔS|0.5  ΔT0.5
+     hydrostatic pressure (reference, full α_V)               7.41   0.26   0.86   >1.5     31.9   1.72
+     single domain, σ ∥ <110>                                20.03   0.10   0.32   1.20     91.3   7.19
+     single domain, σ ∥ <111>                                14.40   0.14   0.44   >1.5     74.0   4.73
+     single domain, σ ∥ <100>                                 3.13   0.62   2.03     >3      0.6   0.24
+     measured axial strain 1.4 % (stress-cooled)             17.53   0.11   0.37   1.37     85.2   6.10
+     random polycrystal, ideal selection (Sachs)        mean 15.31   0.12   0.44   >1.5     72.8   5.66
+     no variant selection (ΔV/3V only)                        2.30   0.84   2.76     >3      0.6   0.24
+     -> polycrystal vs <110> single domain: σ50 0.32 -> 0.44 GPa (x1.38); |ΔS_rev| at 0.5 GPa 91.3 -> 72.8 J/kg/K; ΔT_rev at 0.5 GPa 7.2 -> 5.7 K; slope giving the same σ50 in a single domain ≈ 14.6 K/GPa
+   grain-class convergence (Chaussy central): K=20: σ50 0.48 GPa, |ΔS_rev|(0.5) 54.4 J/kg/K, ΔT_rev(0.5) 5.16 K; K=40: σ50 0.48 GPa, |ΔS_rev|(0.5) 54.5 J/kg/K, ΔT_rev(0.5) 5.16 K; K=100: σ50 0.48 GPa, |ΔS_rev|(0.5) 54.5 J/kg/K, ΔT_rev(0.5) 5.16 K
+
+4b. Paired Monte Carlo with the step 6 priors (N = 500 per set; σ_TN 0-1.5 K, α ±10 %; 20 grain classes;
+    the same draw feeds the single-domain <110> and the polycrystal response): median (68 % band)
+   Chaussy single domain <110>                         : onset 0.16 (0.11-0.20); σ50 0.36 (0.31-0.40) GPa; |ΔS_rev|(0.5) 70.3 (66.1-73.3) J/kg/K; ΔT_rev(0.5) 7.0 (6.1-7.9) K
+   Chaussy random polycrystal (Sachs, ideal selection) : onset 0.17 (0.13-0.22); σ50 0.49 (0.43-0.55) GPa; |ΔS_rev|(0.5) 53.2 (46.3-58.7) J/kg/K; ΔT_rev(0.5) 5.3 (4.5-6.1) K
+   Browne  single domain <110>                         : onset 0.10 (0.10-0.11); σ50 0.33 (0.32-0.35) GPa; |ΔS_rev|(0.5) 89.6 (87.4-91.5) J/kg/K; ΔT_rev(0.5) 7.1 (6.9-7.4) K
+   Browne  random polycrystal (Sachs, ideal selection) : onset 0.12 (0.11-0.12); σ50 0.46 (0.44-0.49) GPa; |ΔS_rev|(0.5) 70.8 (68.1-72.9) J/kg/K; ΔT_rev(0.5) 5.6 (5.4-5.8) K
+   step 6 single-domain medians for comparison (N = 1000): Chaussy σ50 0.36, 69.9 J/kg/K, 7.0 K; Browne σ50 0.33, 89.5 J/kg/K, 7.2 K
+
+5. Measured selection (Browne 1971, C1-975): cylinders cooled through T_N under compression up to
+   1700 kg/cm^2 = 0.167 GPa; axial transformation strain on reheating 'about 1.4 %' (zero-stress-cooled: smaller).
+   implied slope with the Browne ΔS_t: 17.5 K/GPa (1.4 %) to 20.0 K/GPa (1.6 %, single domain)
+   fraction of the single-domain <110> strain: 1.4/1.6 = 0.875; linear mixing between no selection (0.183 %) and full selection: (1.40 - 0.183)/(1.60 - 0.183) = 0.859
+   against the random-polycrystal ideal-selection mean axial strain (1.222 %): 1.4/1.222 = 1.15. The measured strain EXCEEDS the
+   Sachs maximum of an untextured aggregate, so Browne's specimen was not a random aggregate in this picture
+   (texture or orientation not stated in the 1971 paper), or its strains differ from the tabulated 1.6/1.3/0.25 %.
+   Browne central response with 17.5 K/GPa: σ50 0.37 GPa, |ΔS_rev|(0.5) 85.2 J/kg/K, ΔT_rev(0.5) 6.1 K
+
+6. Per unit stress (K/MPa):
+   hydrostatic pressure: 0.00735-0.00900 (Browne 7.35-7.47, Chaussy 9.0 K/GPa)
+   uniaxial, single domain <110>: Browne 0.0200; Chaussy 0.0218-0.0242 (step 6 MC medians 0.0201 / 0.0235)
+   uniaxial, random polycrystal (Sachs, ideal selection), grain mean: Browne 0.0153; Chaussy 0.0168-0.0186
+   uniaxial, no variant selection: Browne 0.0023; Chaussy 0.0032
+   ratio stress/pressure slope: single domain <110> 2.7 (Browne) and 2.4-2.7 (Chaussy); polycrystal grain mean 2.1 (Browne) / 2.0 (Chaussy); no selection 0.31 / 0.35
+
+CAVEATS: model-free Clausius–Clapeyron only (no microscopic or Landau model); the hysteresis h is assumed
+unchanged under uniaxial stress; uniform stress (Sachs) per grain, so the polycrystal numbers are upper bounds;
+grains equal in volume and randomly oriented; the variant population switches reversibly at each cycle (domain
+re-selection, its own hysteresis and any fatigue are not modeled); the brittle-fracture and fatigue limits of
+bulk CrN under cyclic 0.3-0.5 GPa compression are untested.
+Isentrope solutions: 1,841,644, all bracketed; max |entropy-balance residual| = 1.4e-09 J/kg/K

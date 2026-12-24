@@ -30,6 +30,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from baro import Baro
+import baro
 
 ROOT = Path(__file__).resolve().parents[1]
 VD = ROOT / "data/validation"
@@ -150,11 +151,9 @@ def mn3nin():
             preds_S.append(np.abs(dS).max())
             # ΔT on removal: S_tot(T', 0) = S_tot(T, p); with the lattice term negligible, solve by bisection.
             target = b.S_bg(Tg) + b.S_ex(Tg - a * p)
-            lo, hi = Tg - 1.0, Tg + 30.0
-            for _ in range(40):
-                mid = 0.5 * (lo + hi); g = b.S_bg(mid) + b.S_ex(mid) - target
-                hi = np.where(g > 0, mid, hi); lo = np.where(g > 0, lo, mid)
-            preds_T.append((0.5 * (lo + hi) - Tg).max())
+            lo = np.clip(Tg - 1.0, b.T[0], b.T[-1]); hi = np.clip(Tg + 30.0, b.T[0], b.T[-1])
+            root, _, _ = baro.bisect_increasing(lambda Tp: b.S_bg(Tp) + b.S_ex(Tp) - target, lo, hi, iters=40)
+            preds_T.append((root - Tg).max())
         rS, rT = preds_S[0] / dSm, preds_T[0] / dTm
         if p <= 0.28 + 1e-9:
             c4 &= abs(rS - 1) <= 0.2 and abs(rT - 1) <= 0.2
@@ -171,6 +170,7 @@ def main():
     Tc, curves, labels, v_ferh, rev = ferh()
     mcurves, c4 = mn3nin()
     out(f"GO/NO-GO: FeRh {'PASS' if v_ferh else 'FAIL'}; Mn3NiN C4 {'PASS' if c4 else 'FAIL'}")
+    out(baro.dt_stats_line())
     (ROOT / "results/step4_validation.txt").write_text("\n".join(lines) + "\n")
 
     import figstyle as fs

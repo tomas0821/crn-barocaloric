@@ -26,3 +26,4 @@ Lattice check (Chaussy set, a = 9.0 K/GPa): dT_rev at 1 GPa with / without the l
 Classic-sample check (Chaussy shape and ΔS_t, h = 3.5 K): P50 for a = 7.41 / 7.8 / 9.0 K/GPa
    1.080 / 1.025 / 0.890 GPa
 Chaussy set: digitized ΔS = 6.47 J/mol/K rescaled x1.050 to 6.80; T_peak = 281.95 K
+Isentrope solutions: 23,565,366, all bracketed; max |entropy-balance residual| = 3.7e-11 J/mol/K

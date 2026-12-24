@@ -15,7 +15,10 @@ CrN hydrostatic (Browne set)              130.0           0.799            7.4  
 CrN uniaxial <110> (CC estimate)          103.0           0.633           23.5         1.49    3.5 0.15 (0.08-0.22)
 
 CC consistency check: implied ΔV/V for CrN ≈ 0.57-0.6 % (measured 0.56-0.62 %); Mn3NiN ≈ 0.39 % (measured ~0.4 %).
-Reading: per volume, CrN's transition entropy (0.63-0.80 J/cm³/K) is the largest of the magnetically ordered
-materials listed and above NPG (≈ 0.40). Its small volume change (0.6 %) puts it at |dT/dP| ≈ 7-9 K/GPa, so its
-reversibility onset under hydrostatic pressure (≈ 0.2-0.6 GPa for h = 2-5 K) is among the highest. The shear
-channel (uniaxial <110>, CC estimate) moves CrN to ≈ 20-25 K/GPa and an onset of ≈ 0.12-0.25 GPa.
+CrN sharp peak only (background B4): 82.5 J/kg/K = 0.507 J/cm³/K (NdCu3Fe4O12 0.519; ratio 0.977)
+Reading: per volume, CrN's calorimetric transition entropy integrated over the whole anomaly (0.63 J/cm³/K;
+0.80 for Browne's spin-only inference) is the largest among the magnetic-ordering barocalorics compared here
+(transitions at 220-340 K) and above NPG (≈ 0.40); the sharp peak alone (0.51) is second, just behind
+NdCu3Fe4O12 (0.52). Its small volume change (0.6 %) puts it at |dT/dP| ≈ 7-9 K/GPa, so its hysteresis pressure
+h/|dT/dP| (≈ 0.2-0.6 GPa for h = 2-5 K) is among the highest. The shear channel (uniaxial <110>, single-domain
+Clausius–Clapeyron estimate) moves CrN to ≈ 20-25 K/GPa and a hysteresis pressure of ≈ 0.08-0.22 GPa.

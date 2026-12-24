@@ -30,6 +30,9 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import baro  # checked bisection (bracketing, residual) shared with steps 3, 4 and 6
 CAL = 4.184
 NA = 6.02214076e23
 VM = NA * 17.84e-30                    # m^3/mol
@@ -44,6 +47,7 @@ SETS = {
 H_LIST = [2.0, 3.0, 4.0, 5.0, 10.0]
 P = np.round(np.arange(0.0, 3.0001, 0.005), 4)         # GPa
 TG = np.round(np.arange(220.0, 360.0001, 0.02), 4)      # K
+STEP2_STATS = {"n": 0, "unbracketed": 0, "max_residual": 0.0}   # isentrope checks (J/mol/K)
 
 
 def load_anomaly():
@@ -77,9 +81,9 @@ def build(params):
     Cbge = np.r_[Cbg, np.polyval(pbg, TKe[len(TK):])]
     Sbg = cumint(Cbge / TKe, TKe)
     S_ex = lambda T: scale * np.interp(T - shiftT, TK, Sex, left=0.0, right=dS_dig)
-    S_bg = lambda T: np.interp(T, TKe, Sbg)
+    S_bg = lambda T: np.interp(T, TKe, Sbg, left=np.nan, right=np.nan)   # NaN outside the table
     Cp_bg_at = lambda T: np.interp(T, TKe, Cbge)
-    return S_ex, S_bg, Cp_bg_at, dict(scale=scale, dS_dig=dS_dig, Tpk=Tpk_dig + shiftT)
+    return S_ex, S_bg, Cp_bg_at, dict(scale=scale, dS_dig=dS_dig, Tpk=Tpk_dig + shiftT, Tlim=(TKe[0], TKe[-1]))
 
 
 def analyse(name, params, h, lat_scale=1.0):
@@ -106,12 +110,10 @@ def analyse(name, params, h, lat_scale=1.0):
         # for T' by vectorized bisection (the left side increases monotonically with T').
         if i % 4 == 0 or np.isclose(p, [0.25, 0.5, 0.6, 0.75, 1.0, 1.5, 2.0]).any():
             Sex0 = S_ex(TG); target = Sh0
-            lo, hi = TG - 2.0, TG + 60.0
-            for _ in range(40):
-                mid = 0.5 * (lo + hi)
-                g = S_bg(mid) - VM * (A0 + A1 * mid) * p * 1e9 * lat_scale + np.minimum(Sex0, S_ex(mid - a * p + h)) - target
-                hi = np.where(g > 0, mid, hi); lo = np.where(g > 0, lo, mid)
-            dT = 0.5 * (lo + hi) - TG
+            lo = np.clip(TG - 2.0, *info["Tlim"]); hi = np.clip(TG + 60.0, *info["Tlim"])
+            gfun = lambda Tp: S_bg(Tp) - VM * (A0 + A1 * Tp) * p * 1e9 * lat_scale + np.minimum(Sex0, S_ex(Tp - a * p + h)) - target
+            root, _, _ = baro.bisect_increasing(gfun, lo, hi, iters=40, stats=STEP2_STATS)
+            dT = root - TG
             ok = (TG > 240) & (TG < 330)
             dTrev_max[i] = dT[ok].max()
         else:
@@ -163,6 +165,7 @@ def main():
     i0 = results[("Chaussy", 3.0)]["info"]
     out(f"Chaussy set: digitized ΔS = {i0['dS_dig']:.2f} J/mol/K rescaled x{i0['scale']:.3f} to 6.80; T_peak = {i0['Tpk']:.2f} K")
     (ROOT / "results").mkdir(exist_ok=True)
+    out(baro.dt_stats_line(STEP2_STATS, unit="J/mol/K"))
     (ROOT / "results/step2_quasidirect.txt").write_text("\n".join(lines) + "\n")
 
     import figstyle as fs
@@ -173,21 +176,27 @@ def main():
         for h, col in zip(H_LIST, plt.cm.viridis(np.linspace(0, 0.9, len(H_LIST)))):
             ax.plot(P, results[(name, h)]["f"], color=col, label=f"$h$ = {h:g} K")
         ax.axvline(0.6, color="gray", ls=":", lw=0.8)
-        ax.text(0.97, 0.05, f"{name}, $a$ = {SETS[name]['a']} K GPa$^{{-1}}$", transform=ax.transAxes, ha="right", fontsize=7)
+        ax.text(0.97, 0.05, f"{name}, $a$ = {SETS[name]['a']} K GPa$^{{-1}}$", transform=ax.transAxes, ha="right", fontsize=7,
+                bbox=dict(fc="white", ec="none", pad=1.0))
         ax.set_xlabel("$P$ (GPa)"); ax.set_xlim(0, 3); fs.panel(ax, "abc"[k], x=-0.12)
-    axs[0].set_ylabel(r"reversible fraction of $\Delta S_\mathrm{t}$"); axs[0].legend(loc="upper left", fontsize=6.5)
+        fs.measured_range(ax, label=(k == 0), text="extrapolated")   # R1.12: measured T_N(P) to 0.4 / 0.98 GPa
+    axs[0].set_ylabel(r"reversible fraction of $\Delta S_\mathrm{t}$")
+    axs[0].legend(loc="upper left", fontsize=6.5, frameon=True, facecolor="white", edgecolor="none", framealpha=1.0)
     fig.tight_layout(); fs.save(fig, ROOT / "figures/step2_reversible_fraction"); plt.close(fig)
     # Fig B (manuscript): ΔS_rev(T) and ΔT_rev(T) for central inputs (Chaussy set, h = 4 K).
     r = results[("Chaussy", 4.0)]; dSc, dTc = r["curves"]
     fig, axs = plt.subplots(1, 2, figsize=(fs.FULL, 2.4))
     for p, col in zip(sorted(dSc), plt.cm.plasma(np.linspace(0, 0.85, len(dSc)))):
-        axs[0].plot(TG, dSc[p] / 0.066003, color=col, label=f"{p:.2f} GPa")
-        axs[1].plot(TG, dTc[p], color=col, label=f"{p:.2f} GPa")
+        # R1.12: dashed where the pressure lies beyond the measured T_N(P) (0.98 GPa; boundary extrapolated).
+        ls = "--" if p > fs.P_RIVADULLA else "-"
+        axs[0].plot(TG, dSc[p] / 0.066003, ls, color=col, label=f"{p:.2f} GPa")
+        axs[1].plot(TG, dTc[p], ls, color=col, label=f"{p:.2f} GPa")
     axs[0].set_xlim(270, 310); axs[1].set_xlim(270, 310)
     axs[0].set_ylabel(r"$\Delta S_\mathrm{rev}$ (J kg$^{-1}$ K$^{-1}$)"); axs[1].set_ylabel(r"$\Delta T_\mathrm{rev}$ (K)")
     for k, ax in enumerate(axs):
         ax.set_xlabel("$T$ (K)"); fs.panel(ax, "ab"[k])
-    axs[1].legend(loc="upper right", fontsize=6.5, ncol=2, handlelength=1.2, columnspacing=0.6)
+    axs[0].legend(loc="lower right", fontsize=6.5, ncol=1, handlelength=1.8, labelspacing=0.25, borderaxespad=0.3,
+                  title=f"dashed:\n> {fs.P_RIVADULLA:g} GPa,\nextrapolated", title_fontsize=6.5)
     fig.tight_layout(); fs.save(fig, ROOT / "figures/step2_dS_dT_chaussy_h4"); plt.close(fig)
 
 

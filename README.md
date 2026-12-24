@@ -25,10 +25,15 @@ published data.
 | `code/step4_posthoc.py` | Post-hoc diagnostics of the validation |
 | `code/step4_crossbranch_posthoc.py` | Post-hoc check: the cross-branch construction scored on FeRh; overlap vs cross-branch for CrN |
 | `code/step5_interpretation.py` | Mean-field coupling decomposition and entropy bookkeeping |
+| `code/step6b_uniaxial_orientation.py` | Uniaxial stress resolved over the orthorhombic variants: ⟨110⟩/⟨111⟩/⟨100⟩ single-domain slopes, a random polycrystal (upper bound), no variant selection, and the grain-averaged response |
 | `code/step6_field_uniaxial.py` | Magnetic-field contrast and Clausius–Clapeyron uniaxial-stress estimate |
+| `code/step7b_benchmark_tables.py` | Provenance table of every benchmark value (verification flags) and the reversible-entropy column of Table 2, generated from the benchmark CSV |
 | `code/step7_design_map.py` | Cross-material comparison (benchmark table and design map) |
 | `code/step8a_structure_render.py` | OVITO render of CrN in its double-layer antiferromagnetic state (needs the `ovito` module; see below) |
 | `code/step8_structure_figure.py` | Structure figure: the render plus a schematic of the transformation strain |
+| `code/step9_sensitivity.py` | Sensitivity of the CrN estimates: hysteresis-to-width scan of the two reversibility constructions, three readings of the anomaly (with a sharp-peak Monte Carlo), a pressure-dependent transition profile, and the exact lattice term |
+| `code/step10_construction_schematic.py` | Entropy–temperature schematic of the two reversibility criteria (main-text figure 3) |
+| `tests/test_baro.py` | Unit tests of the thermodynamic core (limiting cases, guards, bracketing, an analytic regression) |
 | `code/stepS1_tn_vs_p.py` | Supplementary figure: measured T_N(P) shifts against the Monte-Carlo slope prior |
 | `code/figstyle.py` | Shared figure style (printed size, vector PDF output) |
 | `data/inputs_by_source.csv` | All CrN inputs with source, anchor and kind (measured / derived / digitized) |
@@ -53,6 +58,11 @@ python code/step5_interpretation.py
 python code/step6_field_uniaxial.py
 python code/step7_design_map.py
 python code/stepS1_tn_vs_p.py
+python code/step6b_uniaxial_orientation.py
+python code/step7b_benchmark_tables.py   # writes results/tables/
+python code/step9_sensitivity.py
+python code/step10_construction_schematic.py
+python tests/test_baro.py                   # 14 tests, no dependencies beyond NumPy
 python code/step8_structure_figure.py   # uses the included render
 ```
 
@@ -95,7 +105,10 @@ Verification flags in the benchmark CSV:
 
 ## Versions
 
-- **v1.2.0:** reproduces every number and figure of the submitted manuscript, including the structure
+- **v1.3.0:** the revised manuscript: numerical safeguards in `baro.py` (checked root bracketing with
+  residuals, table and parameter guards) with unit tests, and the sensitivity, uniaxial-orientation,
+  schematic and benchmark-provenance scripts. Every number of v1.2.0 is unchanged.
+- **v1.2.0:** reproduces every number and figure of the first submitted manuscript, including the structure
   figure.
 - **v1.1.0:** the same analysis, without the structure figure.
 - **v1.0.0:** an earlier state of the analysis, before the revision.

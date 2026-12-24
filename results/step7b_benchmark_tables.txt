@@ -1,0 +1,20 @@
+Step 7b — benchmark tables from data/benchmarks/barocaloric_benchmarks.csv
+11 benchmark rows; refs.bib keys found for 11 of 11 DOIs
+(i) manuscript/tables/tabS_benchmark_flags.tex: 11 rows, 4 notes; flags on the non-n.v. values: C 4, D 7, D/C 1, F 1, F/C 1, S 31, n.v. 1
+(ii) manuscript/tables/tab2_reversible_column.txt:
+   material | dSrev_max_J_kgK | P_at_dSrev_GPa | flag | note
+   Mn3GaN | n.v. | n.v. | n.v. | reversibility not shown (CSV anchor: 22.3 saturates at 0.139 GPa (Fig.3) - reversibility not tested)
+   Mn3NiN | n.v. | n.v. | n.v. | reversibility not shown (CSV anchor: max |dS|=35 at 0.28 GPa is IRREVERSIBLE (Table I caption; >0.56 GPa needed))
+   Fe49Rh51 | ~12 | 0.25 | F | measured
+   MnCoGeB0.03 | 30 | 0.17 | S | measured
+   Ni-Mn-In | n.v. | n.v. | n.v. | reversibility not shown (CSV anchor: max |dS|=24.4 at 0.26 GPa not shown reversible (Lloveras 2019 Table 1 lists 24 at 0.26 GPa as 'partially' reversible))
+   neopentylglycol | 510 | 0.57 | S | measured
+   (MnNiSi)0.62(FeCoGe)0.38 | 57 | 0.27 | S | measured
+   NdCu3Fe4O12 | n.v. | n.v. | n.v. | reversibility not shown (CSV anchor: max |dS|=65.1 at 0.51 GPa (p.5) reversibility not addressed)
+   Fe3(bntrz)6(tcnset)6 | 120 | 0.26 | S | measured
+   (NH4)2SO4 (first-order step) | 60 | 0.10 | S | measured
+   CrN, hydrostatic, Chaussy set (calorimetric) | 25 (13-37) | 0.6 | predicted, model-dependent | median (68 %), results/step3_montecarlo.txt, Chaussy, wide slope prior; within the measured T_N(P) range
+   CrN, hydrostatic, Chaussy set (calorimetric) | 60 (51-67) | 1.0 | predicted, model-dependent | median (68 %), results/step3_montecarlo.txt, Chaussy, wide slope prior; boundary extrapolated beyond 0.98 GPa
+   CrN, hydrostatic, Browne set (spin-only) | 43 (38-48) | 0.6 | predicted, model-dependent | median (68 %), results/step3_montecarlo.txt, Browne, wide slope prior; within the measured T_N(P) range
+   CrN, hydrostatic, Browne set (spin-only) | 78 (73-84) | 1.0 | predicted, model-dependent | median (68 %), results/step3_montecarlo.txt, Browne, wide slope prior; boundary extrapolated beyond 0.98 GPa
+   CrN, uniaxial <110>, Chaussy set | 70 (66-73) | 0.5 (stress) | predicted, model-dependent | single-domain Clausius–Clapeyron estimate; median (68 %), results/step6_field_uniaxial.txt

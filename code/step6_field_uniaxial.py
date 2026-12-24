@@ -33,6 +33,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from baro import Baro, first_crossing
+import baro
 import step3_montecarlo as s3
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -104,6 +105,7 @@ out("CAVEATS: single-domain/textured sample assumed (polycrystal averaging lower
 out("the a/b axes comes from the 88.3° distortion geometry plus Browne's stress-cooling domain selection; the")
 out("mechanical strength and fatigue of bulk CrN under ~0.3-0.5 GPa cyclic stress are unverified. Model-free")
 out("Clausius–Clapeyron only: no microscopic model is used.")
+out(baro.dt_stats_line())
 (ROOT / "results/step6_field_uniaxial.txt").write_text("\n".join(lines) + "\n")
 
 # Figure: uniaxial vs hydrostatic (hydrostatic wide-prior median band recomputed with small N for overlay).
@@ -122,7 +124,11 @@ import figstyle as fs
 fig, ax = plt.subplots(figsize=(fs.HALF, 2.5))
 ax.fill_between(PG, H[0], H[2], color="tab:blue", alpha=0.3, lw=0); ax.plot(PG, H[1], color="tab:blue", label="hydrostatic $P$")
 B = bands["Chaussy"]["DSR"]
-ax.fill_between(SG, B[1], B[3], color="tab:red", alpha=0.3, lw=0); ax.plot(SG, B[2], color="tab:red", label=r"uniaxial $\sigma \parallel \langle 110\rangle$ (estimate)")
+# R1.8a: one tag for every uniaxial value (single-domain <110> Clausius–Clapeyron estimate).
+ax.fill_between(SG, B[1], B[3], color="tab:red", alpha=0.3, lw=0); ax.plot(SG, B[2], color="tab:red", label="uniaxial " r"$\sigma \parallel \langle 110\rangle$" "\n(single-domain est.)")
 ax.axvline(0.6, color="gray", ls=":", lw=0.8)
 ax.set_xlim(0, 2.0); ax.set_xlabel("pressure or uniaxial stress (GPa)"); ax.set_ylabel(r"peak reversible $|\Delta S|$ (J kg$^{-1}$ K$^{-1}$)")
-ax.legend(loc="lower right"); fig.tight_layout(); fs.save(fig, ROOT / "figures/step6_uniaxial_vs_hydrostatic"); plt.close(fig)
+# R1.12: measured T_N(P) range (hydrostatic only; no dT_N/dσ has been measured).
+fs.measured_range(ax, text=r"$P$ extrapolated")
+ax.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="none", framealpha=1.0)
+fig.tight_layout(); fs.save(fig, ROOT / "figures/step6_uniaxial_vs_hydrostatic"); plt.close(fig)

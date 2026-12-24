@@ -1,0 +1,19 @@
+Step 10 — S-T schematic of the cross-branch and overlap constructions (transition entropy only)
+Chaussy set: ΔS_t = 103.0 J/kg/K (B1 shape rescaled), a = 9.0 K/GPa, h = 4.0 K, no T_N spread
+States at T: A = warming@0, B = cooling@P, C = cooling@0, D = warming@P. Cross-branch = min(0, B-A);
+ΔS_w = D-A, ΔS_c = B-C, overlap = min(|ΔS_w|, |ΔS_c|). Values in J/kg/K.
+
+(a) P = 1.0 GPa: aP = 9.0 K > h = 4 K; panel temperature T = 284.10 K
+   A = 78.25, B = 22.62, C = 91.19, D = 8.72
+   cross-branch ΔS_rev,tr = -55.63; ΔS_w = -69.52; ΔS_c = -68.57; overlap = -68.57
+   max over T: cross-branch 55.63 at 284.10 K; overlap 69.03 at 284.02 K
+   T_i windows: ΔS_w (275.10, 284.10); ΔS_c (279.10, 288.10); cycle A<->B (279.10, 284.10)
+
+(b) P = 0.3 GPa: aP = 2.7 K < h = 4 K; panel temperature T = 280.93 K
+   A = 41.72, B = 58.83, C = 83.24, D = 17.25
+   cross-branch ΔS_rev,tr = 0.00; ΔS_w = -24.48; ΔS_c = -24.41; overlap = -24.41
+   max over T: cross-branch 0.00 at 250.00 K; overlap 24.41 at 280.93 K
+   T_i windows: ΔS_w (278.23, 280.93); ΔS_c (282.23, 284.93); cycle A<->B empty (aP < h)
+
+Bound check, P = 0-2 GPa (0.01 GPa), T = 250-330 K (0.01 K): max(|cross-branch| - |overlap|) = 0.00e+00 J/kg/K (holds)
+Reversible fraction (transition part), 0.005 GPa grid: cross-branch is exactly 0 for aP <= h (max over P <= 0.444 GPa: 0.0e+00); 1 % onset cross-branch 0.455 GPa, overlap 0.015 GPa; the overlap has no threshold (f = 0.0040 at 0.005 GPa and 0.0081 at 0.010 GPa, linear in P)

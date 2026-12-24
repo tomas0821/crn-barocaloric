@@ -23,6 +23,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from baro import Baro, first_crossing
+import baro
 
 ROOT = Path(__file__).resolve().parents[1]
 M = 66.003e-3                       # kg/mol
@@ -128,25 +129,30 @@ def main():
                 + (f"; ΔT_rev median {dtt[2]:.1f} K (68 %: {dtt[1]:.1f}-{dtt[3]:.1f})" if dtt is not None else ""))
         out("")
     (ROOT / "results").mkdir(exist_ok=True)
+    out(baro.dt_stats_line())
     (ROOT / "results/step3_montecarlo.txt").write_text("\n".join(lines) + "\n")
 
     import figstyle as fs
     import matplotlib.pyplot as plt
     fig, axs = plt.subplots(1, 2, figsize=(fs.FULL, 2.5))
+    # Provenance tags (R1.10): the two input sets differ in the source of ΔS_t.
+    TAG = {"Chaussy": "Chaussy set\n" r"(calorimetric $\Delta S_\mathrm{t}$)", "Browne": "Browne set\n" r"(spin-only $\Delta S_\mathrm{t}$)"}
     for nm, col in (("Chaussy", "tab:blue"), ("Browne", "tab:orange")):
         name = f"{nm}, wide slope prior (with curvature)"
         B = bands[name]["DSR"]
         axs[0].fill_between(PG, B[0], B[4], color=col, alpha=0.15, lw=0)
         axs[0].fill_between(PG, B[1], B[3], color=col, alpha=0.35, lw=0)
-        axs[0].plot(PG, B[2], color=col, label=f"{nm} set")
+        axs[0].plot(PG, B[2], color=col, label=TAG[nm])
         axs[0].plot(PG, bands[f"{nm}, narrow slope prior"]["DSR"][2], ":", color=col, lw=0.9)
         D = bands[name]["DTR"]; Pd = np.array(P_DT)
         axs[1].errorbar(Pd + (0.01 if nm == "Browne" else -0.01), D[2], yerr=[D[2] - D[1], D[3] - D[2]],
-                        fmt="o", ms=3, color=col, capsize=2, lw=0.9, label=f"{nm} set")
+                        fmt="o", ms=3, color=col, capsize=2, lw=0.9, label=TAG[nm])
     for k, ax in enumerate(axs):
         ax.axvline(0.6, color="gray", ls=":", lw=0.8); ax.set_xlabel("$P$ (GPa)"); fs.panel(ax, "ab"[k])
+        fs.measured_range(ax)            # R1.12: T_N(P) measured to 0.4 GPa (Browne) and 0.98 GPa (Rivadulla)
     axs[0].set_ylabel(r"peak reversible $|\Delta S|$ (J kg$^{-1}$ K$^{-1}$)"); axs[1].set_ylabel(r"$\Delta T_\mathrm{rev}$ (K)")
-    axs[0].legend(loc="upper left"); axs[1].legend(loc="upper left")
+    for ax, loc in ((axs[0], "lower right"), (axs[1], "upper left")):
+        ax.legend(loc=loc, frameon=True, facecolor="white", edgecolor="none", framealpha=1.0)
     fig.tight_layout(); fs.save(fig, ROOT / "figures/step3_mc_bands"); plt.close(fig)
 
 
