@@ -114,6 +114,26 @@ def main():
     L1 = res["B1 line(-30..+40 C)"][0]
     out(f"excess peak (B1) = {pk:.1f} cal/mol/K; FWHM = {above.max()-above.min():.2f} K "
         f"({above.min():.2f} .. {above.max():.2f} degC); effective width L/peak = {L1/pk:.2f} K")
+    # Raw (unbinned) trace (2026-12 revision): the 0.15 K bins above average each pixel column's vertical
+    # run and round the apex. Here the digitized points themselves form the curve: rising branch sorted by T and then
+    # by C upward, falling branch by T and then by C downward (vertical runs add no area), with the same B1 line.
+    rr = np.lexsort((C[rise_sel], T[rise_sel])); ff = np.lexsort((-C[fall_sel], T[fall_sel]))
+    Tr = np.r_[T[rise_sel][rr], T[fall_sel][ff]]; Cr = np.r_[C[rise_sel][rr], C[fall_sel][ff]]
+    inw = (Tr >= -30) & (Tr <= 40)
+    Tr, Cr = Tr[inw], Cr[inw]
+    exr = np.clip(Cr - (c1 + (c2 - c1) * (Tr + 30) / 70), 0, None)
+    pkr = exr.max(); abr = Tr[exr >= pkr / 2]
+    yr = exr * CAL / (Tr + T0C)
+    cr = np.concatenate([[0.0], np.cumsum(0.5 * (yr[1:] + yr[:-1]) * np.diff(Tr))])
+    dS_raw = cr[-1]; cr = cr / dS_raw
+    keep = np.r_[True, np.diff(cr) > 0]                       # strictly increasing for the inversion
+    ck, Tk = cr[keep], Tr[keep]
+    starts = ck <= 0.5
+    w50_raw = float(np.min(np.interp(ck[starts] + 0.5, ck, Tk) - Tk[starts]))
+    out(f"raw (unbinned) trace, same B1 line: apex C_p {C.max():.1f} cal/mol/K, excess peak {pkr:.1f} cal/mol/K; "
+        f"width at half maximum {abr.max()-abr.min():.2f} K ({abr.min():.2f} .. {abr.max():.2f} degC); W50 {w50_raw:.2f} K; "
+        f"dS {dS_raw:.2f} J/mol/K (binned grid: apex {Cg.max():.1f}, half-maximum width {above.max()-above.min():.2f} K, "
+        f"dS {res['B1 line(-30..+40 C)'][1]:.2f} J/mol/K)")
     # Fraction of latent heat inside the sharp part (|T - Tpk| < 5 K).
     sharp = (grid > Tpk - 5) & (grid < Tpk + 5)
     Ls = np.trapezoid(np.clip(ex[sharp], 0, None), grid[sharp])
@@ -128,12 +148,18 @@ def main():
     nice = {"B1": "B1: line, 243–313 K", "B2": "B2: quadratic, both wings",
             "B3": "B3: low-T quadratic, step", "B4": "B4: line, 263–298 K (sharp peak)"}
     fig, axs = plt.subplots(1, 2, figsize=(fs.FULL, 2.5))
+    cols = dict(zip(bl, ["tab:blue", "tab:orange", "tab:green", "tab:red"]))
     for ax, xl in zip(axs, [(T0C - 190, T0C + 45), (T0C - 25, T0C + 40)]):
-        ax.plot(TK, Cg * CAL, "k-", lw=1.0, label="digitized $C_p$")
-        for (name, base), col in zip(bl.items(), ["tab:blue", "tab:orange", "tab:green", "tab:red"]):
-            ax.plot(TK, base * CAL, "--", lw=0.9, color=col, label=nice[name[:2]])
+        hd = {"data": ax.plot(TK, Cg * CAL, "k-", lw=1.0, label="digitized $C_p$")[0]}
+        # B1 (the published background) is drawn last and slightly heavier, so that it stays visible where B2 and B3
+        # run on top of it (2026-12 revision); the legend keeps the order B1-B4.
+        for name in list(bl)[1:] + list(bl)[:1]:
+            first = name == list(bl)[0]
+            hd[name] = ax.plot(TK, bl[name] * CAL, "--", lw=1.35 if first else 0.9, color=cols[name],
+                               zorder=3 if first else 2, label=nice[name[:2]])[0]
         ax.set_xlim(*xl); ax.set_xlabel("$T$ (K)"); ax.set_ylabel(r"$C_p$ (J mol$^{-1}$ K$^{-1}$)")
-    axs[1].set_ylim(0, 335); axs[0].legend(loc="upper left")
+    order = ["data"] + list(bl)
+    axs[1].set_ylim(0, 335); axs[0].legend([hd[k] for k in order], [hd[k].get_label() for k in order], loc="upper left")
     fs.panel(axs[0], "a"); fs.panel(axs[1], "b")
     fig.tight_layout(); fs.save(fig, ROOT / "figures/step1_cp_baselines"); plt.close(fig)
 

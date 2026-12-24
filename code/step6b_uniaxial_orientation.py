@@ -23,11 +23,15 @@ Reported, for both source sets:
  1. single-domain slope along <110>, <111>, <100> for the best (most contracting) variant;
  2. a random polycrystal under uniform stress (Sachs) with ideal variant selection in every grain: the
     grain-mean slope and the 10-90 % grain spread (an upper bound: grain constraint lowers it);
- 3. no variant selection (equal populations): only the volume part ΔV/3V couples;
+ 3. no variant selection (equal populations): only the volume part ΔV/3V couples on average;
  4. the polycrystal RESPONSE: each grain's reversible entropy change (cross-branch construction of
     code/baro.py with that grain's slope, the same uniform stress, the same h and the lattice term α_V/3)
     averaged over the grain distribution, then σ50, |ΔS_rev| and ΔT_rev at 0.5 GPa of the averaged
     response; central inputs and a paired Monte Carlo with step 6's priors;
+    4a. no variant selection, both limits (2026-12 revision), central inputs: (i) a fine, self-accommodated
+    mixture in which every region carries the average strain, i.e. one transition at the mean slope (the
+    row of section 4); (ii) regions that each keep one fixed variant, the six variants superposed in equal
+    volumes, each with its own signed slope (conventional for a_v > 0, inverse for a_v < 0);
  5. Browne's measured axial strain in stress-cooled specimens (≈1.4 %, C1-975) as a measured degree of
     selection;
  6. the slopes per MPa.
@@ -179,8 +183,9 @@ for name, eps, dS in (("Browne", EPS_BR, DS_BR), ("Chaussy", eps_chaussy(0.85), 
     out(f"   {name:7s}: ΔV/3V = {eps.sum()/3*100:+.3f} % -> {nosel[name]:.2f} K/GPa = 1/3 of the Clausius–Clapeyron "
         f"hydrostatic {slope(eps.sum(), dS):.2f} K/GPa (measured {A_HYD[name][0]:g}"
         f"{'' if A_HYD[name][0] == A_HYD[name][1] else '-' + format(A_HYD[name][1], 'g')} K/GPa)")
-out("   Without domain selection uniaxial stress couples about three times more weakly than pressure: the whole")
-out("   advantage of stress comes from selecting the variant whose a axis lies along σ.")
+out("   If every region carries this average strain (a fine, self-accommodated mixture of the six variants), uniaxial")
+out("   stress couples about three times more weakly than pressure. Section 4a adds the other limit, in which each")
+out("   region keeps one variant and the six slopes act separately.")
 out("")
 
 # ---------------------------------------------------------------- 4. response: grain-averaged reversible entropy
@@ -309,6 +314,99 @@ for K in (20, 40, 100):
 out("   grain-class convergence (Chaussy central): " + "; ".join(conv))
 out("")
 
+
+# ---------------------------------------------------------------- 4a. no variant selection: the two limits
+class VariantMix:
+    """Equal-volume superposition of regions that each keep one fixed variant (no selection). Every region shares
+    the anomaly (S_ex, S_bg, h, v and the lattice term α_V/3) and has its own signed slope a_v = -V_m n·E_v·n/ΔS_t.
+    Each region follows baro.Baro for its sign: a_v > 0 converts conventionally (cooling@σ against heating@0),
+    a_v < 0 inversely (heating@σ against cooling@0). The isentrope starts every region on its own σ = 0 branch, and
+    each region's fraction can only advance in the direction the stress drives it (Baro.dT_rev, region by region)."""
+    def __init__(self, regions):
+        g0 = regions[0]
+        for g in regions:
+            assert g.c == 0.0 and g.b == 0.0 and g.h == g0.h and g.v == g0.v
+            assert np.array_equal(g.Sex_tab, g0.Sex_tab) and np.array_equal(g.Sbg_tab, g0.Sbg_tab)
+        self.regions, self.g0, self.dS = regions, g0, g0.dS
+
+    def dS_rev_trans(self, T, s):
+        return np.mean([g.dS_rev_trans(T, s) for g in self.regions], axis=0)
+
+    def lat(self, T, s):
+        return self.g0.lat(T, s)
+
+    def dT_rev(self, T, s, iters=40):
+        g0 = self.g0
+        T = np.asarray(T, float)
+        start = [g.S_ex(T) if g.sgn > 0 else g.S_ex(T + g.h) for g in self.regions]
+        target = g0.S_bg(T) + np.mean(start, axis=0)
+        def comb(Tp):
+            return np.mean([np.minimum(s0, g.S_ex(Tp - g.sh_c(s) + g.h)) if g.sgn > 0 else
+                            np.maximum(s0, g.S_ex(Tp - g.sh_h(s))) for g, s0 in zip(self.regions, start)], axis=0)
+        lo = np.clip(T - 80.0, g0.T[0], g0.T[-1]); hi = np.clip(T + 80.0, g0.T[0], g0.T[-1])
+        root, ok_, res = baro.bisect_increasing(lambda Tp: g0.S_bg(Tp) + g0.lat(Tp, s) + comb(Tp) - target, lo, hi,
+                                                iters=iters)
+        return root - T
+
+
+# Regression: a one-region mixture reproduces Baro for either sign of the slope.
+for a_chk in (23.0, -17.0):
+    b_chk = mk(Cex, a_chk, 3.5, DS_CH)
+    vm = VariantMix([b_chk])
+    assert np.array_equal(vm.dS_rev_trans(TG, 0.5), b_chk.dS_rev_trans(TG, 0.5))
+    d_ref, d_mix = b_chk.dT_rev(TG, 0.5), vm.dT_rev(TG, 0.5)
+    assert np.nanmax(np.abs(d_ref - d_mix)) < 1e-9, "VariantMix([b]).dT_rev != Baro.dT_rev"
+
+out("4a. No variant selection, both limits, stress along <110> (central inputs; cross-branch construction, lattice α_V/3):")
+out("   (i) fine mixture: every region carries the average strain ΔV/3V, one transition at the mean slope (section 4 row);")
+out("   (ii) fixed variants: equal volumes of the six variants, each with its own signed slope; conventional where the")
+out("        variant contracts along σ on ordering (T_N rises), inverse where it expands (T_N falls).")
+out("   Columns: onset (1 %) and σ50 of the net reversible fraction max_T|ΔS_rev,tr|/ΔS_t [GPa; '>3' = not reached by")
+out("   3 GPa, with the largest f on 0-3 GPa]; at σ = 0.5 GPa the conventional peak |ΔS_rev| (entropy released) and the")
+out("   inverse peak (entropy absorbed), totals with the lattice term [J/kg/K], with their temperatures; ΔT_rev(0.5)")
+out("   largest heating / largest cooling [K]. (check: a one-region mixture reproduces baro.Baro for a > 0 and a < 0)")
+nosel_lim = {}
+for name, eps, cases in (("Chaussy", eps_chaussy(0.85), (3.5, 2.0, 5.0)), ("Browne", EPS_BR, (1.85,))):
+    c = central[name]
+    av = -slope(1.0, c["dS"]) * proj(DIRS["<110>"], eps)[0]          # signed: + where the variant contracts along σ
+    out(f"   {name}: <110> variant slopes " + ", ".join(f"{x:+.2f}" for x in av) + f" K/GPa (mean {av.mean():.3f};"
+        f" {c['desc'].split(', h ')[0]})")
+    hyd = resp[name]["hydrostatic pressure (reference, full α_V)"]
+    for h in cases:
+        rows = []
+        for lab, regions in (("(i) fine mixture, mean slope", [mk(c["Cx"], av.mean(), h, c["dS"])]),
+                             ("(ii) fixed variants, superposed", [mk(c["Cx"], a, h, c["dS"]) for a in av])):
+            vm = VariantMix(regions)
+            f = np.array([np.abs(vm.dS_rev_trans(TG, s_)).max() for s_ in SG_LONG]) / vm.dS
+            tot = vm.dS_rev_trans(TG, 0.5) + vm.lat(TG, 0.5)
+            dT = vm.dT_rev(TG, 0.5)
+            r = dict(on=first_crossing(SG_LONG, f, 0.01), s50=first_crossing(SG_LONG, f, 0.5), fmax=f.max(),
+                     conv=-tot.min(), Tconv=TG[np.argmin(tot)], inv=max(tot.max(), 0.0), Tinv=TG[np.argmax(tot)],
+                     dTp=np.nanmax(dT), dTm=np.nanmin(dT))
+            rows.append((lab, r))
+            nosel_lim[(name, h, lab[:4].strip())] = r
+        out(f"     h = {h:g} K ({'central' if h == c['h'] else 'range'}):")
+        for lab, r in rows:
+            s50 = f"{r['s50']:.2f}" if np.isfinite(r["s50"]) else f">3 (f ≤ {r['fmax']:.3f})"
+            inv = f"{r['inv']:.1f} at {r['Tinv']:.1f} K" if r["inv"] > 0.05 else "none"
+            out(f"       {lab:33s} onset {r['on']:.3f}, σ50 {s50}; |ΔS_rev|(0.5) conventional {r['conv']:.1f} at "
+                f"{r['Tconv']:.1f} K, inverse {inv}; ΔT_rev(0.5) {r['dTp']:+.2f} / {r['dTm']:+.2f} K")
+        if h == c["h"]:
+            out(f"       {'hydrostatic pressure (same h)':33s} onset {hyd[0]:.3f}, P50 {hyd[1]:.2f}; |ΔS_rev|(0.5) {hyd[3]:.1f}; "
+                f"ΔT_rev(0.5) {hyd[4]:.2f} K")
+for name in ("Chaussy", "Browne"):
+    hc = central[name]["h"]; hyd = resp[name]["hydrostatic pressure (reference, full α_V)"]
+    mi, fx = nosel_lim[(name, hc, "(i)")], nosel_lim[(name, hc, "(ii)")]
+    s50 = lambda r: f"{r['s50']:.2f} GPa" if np.isfinite(r["s50"]) else f"> 3 GPa (f ≤ {r['fmax']:.3f})"
+    out(f"   {name} central (h = {hc:g} K), fine mixture / fixed variants / hydrostatic: onset {mi['on']:.2f} / {fx['on']:.2f} / "
+        f"{hyd[0]:.2f} GPa; half reversibility {s50(mi)} / {s50(fx)} / {hyd[1]:.2f} GPa; |ΔS_rev|(0.5) {mi['conv']:.1f} / "
+        f"{fx['conv']:.1f} (+ {fx['inv']:.1f} inverse) / {hyd[3]:.1f} J/kg/K; ΔT_rev(0.5) {mi['dTp']:.2f} / "
+        f"{fx['dTp']:+.2f}, {fx['dTm']:+.2f} / {hyd[4]:.2f} K")
+s50s = [r["s50"] for k, r in nosel_lim.items()]
+out(f"   Over all cases above, σ50 without selection is {np.nanmin(s50s):.2f} GPa or more"
+    f"{' (not reached by 3 GPa in ' + str(int(np.sum(~np.isfinite(s50s)))) + ' cases)' if np.any(~np.isfinite(s50s)) else ''}.")
+out("")
+
 # ---------------------------------------------------------------- 4b. paired Monte Carlo, step 6 priors
 NMC = 500
 KMC = 20
@@ -342,8 +440,15 @@ for name in ("Chaussy", "Browne"):
         out(f"   {name:7s} {lab:44s}: onset {q[1,0]:.2f} ({q[0,0]:.2f}-{q[2,0]:.2f}); σ50 {q[1,1]:.2f} ({q[0,1]:.2f}-{q[2,1]:.2f}) GPa"
             f"{'' if nnan == 0 else f' [{nnan} draws with σ50 > 1.2 GPa]'}; |ΔS_rev|(0.5) {q[1,3]:.1f} ({q[0,3]:.1f}-{q[2,3]:.1f}) J/kg/K;"
             f" ΔT_rev(0.5) {q[1,4]:.1f} ({q[0,4]:.1f}-{q[2,4]:.1f}) K")
-out("   step 6 single-domain medians for comparison (N = 1000): Chaussy σ50 0.36, 69.9 J/kg/K, 7.0 K;"
-    " Browne σ50 0.33, 89.5 J/kg/K, 7.2 K")
+def step6_medians(setname):
+    """σ50, |ΔS_rev|(0.5) and ΔT_rev(0.5) medians of step 6 (results/step6_field_uniaxial.txt; run step 6 first)."""
+    import re
+    blk = (ROOT / "results/step6_field_uniaxial.txt").read_text().split(f"== {setname} set, uniaxial")[1].split("\n== ")[0]
+    s50 = re.search(r"σ50 = ([\d.]+) GPa", blk).group(1)
+    m = re.search(r"σ = 0\.50 GPa: \|ΔS_rev\| median\s+([\d.]+) J/kg/K.*?ΔT_rev median ([\d.]+) K", blk)
+    return f"σ50 {s50}, {m.group(1)} J/kg/K, {m.group(2)} K"
+out(f"   step 6 single-domain medians for comparison (N = 1000): Chaussy {step6_medians('Chaussy')}; "
+    f"Browne {step6_medians('Browne')}")
 out("")
 
 # ---------------------------------------------------------------- 5. measured degree of selection (Browne)

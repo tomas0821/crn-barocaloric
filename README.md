@@ -21,7 +21,7 @@ published data.
 | `code/step1_cc_check.py` | Clausius–Clapeyron consistency of the input pairings |
 | `code/step2_quasidirect.py` | Reversible ΔS(T,P) and ΔT_ad(T,P); onset / P50 / P90 against hysteresis |
 | `code/step3_montecarlo.py` | Monte-Carlo uncertainty propagation (per source set) |
-| `code/step4_validation.py` | Held-out test on FeRh and Mn3NiN (pre-specified criteria stated in the docstring) |
+| `code/step4_validation.py` | Held-out test on FeRh and Mn3NiN (pass/fail criteria stated in the docstring) |
 | `code/step4_posthoc.py` | Post-hoc diagnostics of the validation |
 | `code/step4_crossbranch_posthoc.py` | Post-hoc check: the cross-branch construction scored on FeRh; overlap vs cross-branch for CrN |
 | `code/step5_interpretation.py` | Mean-field coupling decomposition and entropy bookkeeping |
@@ -105,6 +105,11 @@ Verification flags in the benchmark CSV:
 
 ## Versions
 
+- **v1.3.1:** threshold crossings (onset, P50, P90) are interpolated between grid points instead of
+  rounded up to the next one, which lowers them by at most 0.02 GPa; the FeRh overlap curve of figure S2
+  is corrected; new sensitivity cases (narrower transitions, spin dependence of the mean-field coupling,
+  uniaxial stress without variant selection). Entropy and temperature changes at fixed pressure and the
+  held-out test are unchanged.
 - **v1.3.0:** the revised manuscript: numerical safeguards in `baro.py` (checked root bracketing with
   residuals, table and parameter guards) with unit tests, and the sensitivity, uniaxial-orientation,
   schematic and benchmark-provenance scripts. Every number of v1.2.0 is unchanged.

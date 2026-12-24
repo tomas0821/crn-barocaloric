@@ -1,6 +1,6 @@
 """Step 4, post hoc: score the cross-branch construction (Eq. 3, the one used for every CrN number) on FeRh.
 
-This check was added after the blind validation and is labelled post hoc. The pre-specified criteria C2/C3
+This check was added after the held-out validation and is labelled post hoc. The criteria C2/C3
 (code/step4_validation.py) score the overlap min(|ΔS_cool|, |ΔS_heat|) of the two single-branch curves, so
 they test the single-branch shifts. The CrN results use the cross-branch pairing instead: heating at P = 0
 against cooling at P,
@@ -89,7 +89,7 @@ fp = np.array([np.abs(np.minimum(0.0, b.S_ex(Tc + h - a_c * p) - b.S_ex(Tc))).ma
 cross = lambda P, f: float(np.interp(0.5 * dSt, np.maximum.accumulate(f), P)) if (np.asarray(f) >= 0.5 * dSt).any() else np.nan
 Pp_half = cross(Pf, fp)
 
-out("Step 4, post hoc: cross-branch construction (Eq. 3) scored on FeRh. NOT part of the pre-specified criteria.")
+out("Step 4, post hoc: cross-branch construction (Eq. 3) scored on FeRh. NOT part of the held-out test (criteria C1-C4).")
 out(f"FeRh h/FWHM = {h:.1f}/{np.diff(half_edges(T, Cex))[0]:.2f} K (CrN: 3-5/5.3 K)")
 for gname, gap in gaps.items():
     out(f"== target {gname} (max gap {gap.max():.2f} J/kg/K)")
@@ -164,7 +164,13 @@ def target_points(gap):
         oo = np.argsort(tt); out_.append(np.abs(np.minimum(0.0, np.interp(Tc, tt[oo], dd[oo], left=0.0, right=0.0) + gap)).max())
     return np.array(out_)
 Pm_ = np.array(P_cool) / 10
-fpo = np.array([np.minimum(np.abs(b.S_ex(Tc - a_c * p) - b.S_ex(Tc)), np.abs(b.S_ex(Tc - a_h * p) - b.S_ex(Tc))).max() for p in Pf])
+# Overlap prediction, built exactly as in step4_validation.py (C2): the smaller of the two single-branch changes, each
+# from Baro.dS_branch, so the cooling branch carries its hysteresis offset +h (2026-12 revision: the earlier line
+# omitted +h and plotted the h = 0 overlap).
+fpo = np.array([np.minimum(np.abs(b.dS_branch(Tc, p, "cool")), np.abs(b.dS_branch(Tc, p, "heat"))).max() for p in Pf])
+out(f"FeRh overlap prediction (figure S2, dashed): ΔS_t/2 reached at {cross(Pf, fpo):.3f} GPa "
+    f"(step4_validation.py C2: same construction); at 0.162 GPa {np.interp(0.1615, Pf, fpo):.2f} J/kg/K")
+(ROOT / "results/step4_crossbranch_posthoc.txt").write_text("\n".join(lines) + "\n")
 fig, ax = plt.subplots(figsize=(3.35, 2.5))
 ax.plot(Pf, fp, "-", color="tab:blue", lw=1.2, label="predicted, cross-branch (eq. 3)")
 ax.plot(Pf, fpo, "--", color="tab:orange", lw=1.0, label="predicted, overlap")

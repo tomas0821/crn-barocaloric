@@ -1,4 +1,4 @@
-"""Step 4: BLIND validation of the quasi-direct pipeline (code/baro.py) on FeRh and Mn3NiN.
+"""Step 4: held-out validation of the quasi-direct pipeline (code/baro.py) on FeRh and Mn3NiN.
 This is the go/no-go test of the method.
 
 The rule of the test: predictions use ONLY ambient-pressure data (transition shape, ΔS_t, hysteresis)
@@ -7,7 +7,8 @@ CrN analysis uses. Everything measured under pressure (the ΔS(T,p) and ΔT(T,p)
 and used only for comparison. The FeRh profile derived from the 2.5-kbar curves
 (ferh_ambient_S_profile_from_fig4.csv) is deliberately NOT used: it would leak held-out information.
 
-PRE-REGISTERED CRITERIA (fixed 2026-11-21, before the first run):
+PASS/FAIL CRITERIA (recorded 2026-11-21, in the same commit as the first results; the repository history
+therefore does not show independently that they were fixed before the comparison):
   FeRh (Stern-Taulats et al., PRB 89, 214105 (2014); vector-extracted Figs. 1, 4):
     C1  single-branch curves: at every pressure, predicted peak |ΔS| within ±2.5 J/kg/K (20 % of ΔS_t)
         of measured, and both half-maximum edges within ±1.5 K.

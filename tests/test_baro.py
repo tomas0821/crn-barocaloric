@@ -156,6 +156,33 @@ def test_box_anomaly_half_reversibility_pressure():
     assert abs(first_crossing(P, f, 1e-9) - h / a) <= 0.0015                # onset at aP = h
 
 
+def test_interpolated_P50_matches_closed_form_on_coarse_and_fine_grids():
+    # For a rigid shift the cross-branch P50 is exactly (h + W50)/a, with W50 the shortest temperature
+    # interval that holds half of ΔS_t. The interpolated crossing must reproduce it on the 0.02 GPa grid of steps
+    # 3, 4 and 6 as well as on the 0.005 GPa grid of steps 2 and 9 (the first-grid-point rule was off by up to a step).
+    a, h = 9.0, 3.5
+    m, _ = gaussian_case(a=a, h=h, width=2.0)
+    Tf = np.arange(255.0, 315.0, 0.001)                       # W50 from the entropy table, independent of first_crossing
+    S = m.S_ex(Tf) / m.dS
+    j = np.searchsorted(S, S + 0.5)
+    ok = j < Tf.size
+    W50 = float(np.min(Tf[j[ok]] - Tf[ok]))
+    p_exact = (h + W50) / a
+    Tw = np.round(np.arange(260.0, 310.0, 0.005), 4)
+    for dP in (0.02, 0.005):
+        P = np.round(np.arange(0.0, 1.2 + 1e-9, dP), 4)
+        f = np.array([np.abs(m.dS_rev_trans(Tw, p)).max() for p in P]) / m.dS
+        assert abs(first_crossing(P, f, 0.5) - p_exact) <= 0.005, (dP, first_crossing(P, f, 0.5), p_exact)
+
+
+def test_first_crossing_edge_cases():
+    P = np.array([0.0, 0.1, 0.2, 0.3])
+    assert np.isnan(first_crossing(P, np.array([0.0, 0.1, 0.2, 0.3]), 0.5))          # never reached: NaN
+    assert first_crossing(P, np.array([0.6, 0.7, 0.8, 0.9]), 0.5) == 0.0             # met at the first point
+    assert abs(first_crossing(P, np.array([0.0, 0.2, 0.6, 1.0]), 0.5) - 0.175) < 1e-12   # linear between 0.1 and 0.2
+    assert first_crossing(P, np.array([0.0, 0.5, 0.6, 1.0]), 0.5) == 0.1             # exactly on a grid point
+
+
 def test_stats_line_mentions_counts():
     line = baro.dt_stats_line({"n": 5, "unbracketed": 0, "max_residual": 1e-10})
     assert "5" in line and "all bracketed" in line

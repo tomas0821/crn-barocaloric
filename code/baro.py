@@ -27,6 +27,8 @@ Numerical safeguards (added for the 2026-12 revision, after a referee review of 
   * the shift direction comes from the actual branch shifts, which must keep one sign and grow
     monotonically with P up to P_max (otherwise ValueError);
   * k(P) = 1 - cP must stay positive up to P_max (otherwise ValueError).
+Threshold crossings (onset f = 0.01, P50, P90) are interpolated linearly between grid points by first_crossing()
+(second 2026-12 revision); before, they were the first grid point at or above the threshold.
 """
 import numpy as np
 
@@ -216,5 +218,14 @@ class Baro:
 
 
 def first_crossing(P, f, th):
-    j = np.where(f >= th)[0]
-    return P[j[0]] if j.size else np.nan
+    """Pressure at which f(P) first reaches the threshold th, interpolated linearly between the two bracketing grid
+    points (2026-12 revision: the first grid point at or above th rounded every crossing up by up to one step).
+    NaN if f never reaches th on the grid; P[0] if the first grid point already meets it."""
+    P = np.asarray(P, float); f = np.asarray(f, float)
+    j = np.flatnonzero(f >= th)
+    if j.size == 0:
+        return np.nan
+    j = int(j[0])
+    if j == 0 or not np.isfinite(f[j - 1]):
+        return float(P[j])
+    return float(P[j - 1] + (th - f[j - 1]) * (P[j] - P[j - 1]) / (f[j] - f[j - 1]))

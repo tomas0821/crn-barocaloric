@@ -8,42 +8,78 @@
     so the first-order model reproduces the measured dT_N/dP (the second-order recipe β = aB/T_N is wrong
     here). The calculation is restricted to the two PAIRED source sets.
 (2) Entropy decomposition, with every number traced to an input file or a step-1/2 result.
-Lightweight (scalar root-finding only). Run it capped (code/README.md).
+(3) Spin dependence of η_vol (2026-12 revision): the same free energy, calibration and numerical procedure
+    for S = 1, 3/2, 5/2 and classical (Langevin) spins, with σ_j fitted to ΔS_t for both sets, and at σ_j = 0.93.
+Lightweight (scalar root-finding only; about 1.5 min). Run it capped (code/README.md).
 """
 from pathlib import Path
 import numpy as np
 from scipy.optimize import brentq, minimize_scalar
 
 ROOT = Path(__file__).resolve().parents[1]
-S = 1.5; ms = np.arange(-S, S + 1)
 R = 8.314462618; NA = 6.02214076e23; M = 66.003e-3
 Vm = 17.84e-30 * NA; RV = R / Vm
-c = 3 * S / (2 * (S + 1))
 lines = []
 def out(x=""):
     print(x); lines.append(x)
 
-def sig_of_y(y):
-    w = np.exp(y * ms / S); return (w * ms).sum() / (S * w.sum())
-def Ds(sig):
-    """Spin-entropy loss (units of R) at reduced moment sig, S = 3/2 Brillouin."""
-    if sig <= 0: return 0.0
-    y = brentq(lambda y: sig_of_y(y) - sig, 1e-12, 200)
-    w = np.exp(y * ms / S); return np.log(2 * S + 1) - (np.log(w.sum()) - y * sig)
-xs = np.array([0.01, 0.02, 0.03])
-d = np.polyfit(xs**2, [(Ds(x) - c * x**2) / x**4 for x in xs], 1)[1]
-def fmin(T, T0, Q):
-    f = lambda s: -c * T0 * s**2 - Q * s**4 + T * Ds(s)
-    grid = np.linspace(0.02, 0.999, 120); v = [f(s) for s in grid]; i = int(np.argmin(v))
-    r = minimize_scalar(f, bounds=(grid[max(i-1, 0)], grid[min(i+1, len(grid)-1)]), method="bounded", options={"xatol": 1e-10})
-    return r.fun, r.x
-def transition(eta, T0=1.0):
-    Q = eta * d * T0
-    if eta <= 1: return T0, 0.0
-    Tt = brentq(lambda T: fmin(T, T0, Q)[0], T0 * 1.0000001, T0 * 20, xtol=1e-10)
-    return Tt, fmin(Tt * (1 - 1e-9), T0, Q)[1]
-def eta_for_sig(sj):
-    return brentq(lambda e: transition(e)[1] - sj, 1.05, 60, xtol=1e-6)
+
+class SpinMF:
+    """The single-order-parameter mean field of this step for one spin model: quantum spin S (Brillouin) or
+    S = "classical" (Langevin). F/(R T0) = -c σ² - (Q/T0) σ⁴ + (T/T0) Ds(σ), with Ds the single-ion entropy loss
+    (units of R), c its σ² coefficient and d its σ⁴ coefficient (fitted at small σ)."""
+    def __init__(self, S):
+        self.S = S
+        if S == "classical":
+            self.c, self.ymax = 1.5, 1e5
+        else:
+            self.ms = np.arange(-S, S + 1)
+            self.c, self.ymax = 3 * S / (2 * (S + 1)), 200
+        xs = np.array([0.01, 0.02, 0.03])
+        self.d = np.polyfit(xs**2, [(self.Ds(x) - self.c * x**2) / x**4 for x in xs], 1)[1]
+
+    def sig_of_y(self, y):
+        if self.S == "classical":                     # Langevin function, with its series at small y
+            return 1.0 / np.tanh(y) - 1.0 / y if y > 1e-4 else y / 3.0 - y**3 / 45.0
+        w = np.exp(y * self.ms / self.S); return (w * self.ms).sum() / (self.S * w.sum())
+
+    def Ds(self, sig):
+        """Spin-entropy loss (units of R) at reduced moment sig."""
+        if sig <= 0: return 0.0
+        y = brentq(lambda y: self.sig_of_y(y) - sig, 1e-12, self.ymax)
+        if self.S == "classical":                     # ln Z relative to y = 0: ln(sinh y / y), overflow-safe form
+            lnz = np.log(np.sinh(y) / y) if y < 20 else y + np.log1p(-np.exp(-2 * y)) - np.log(2 * y)
+            return y * sig - lnz
+        w = np.exp(y * self.ms / self.S); return np.log(2 * self.S + 1) - (np.log(w.sum()) - y * sig)
+
+    def fmin(self, T, T0, Q):
+        c, Ds = self.c, self.Ds
+        f = lambda s: -c * T0 * s**2 - Q * s**4 + T * Ds(s)
+        grid = np.linspace(0.02, 0.999, 120); v = [f(s) for s in grid]; i = int(np.argmin(v))
+        r = minimize_scalar(f, bounds=(grid[max(i-1, 0)], grid[min(i+1, len(grid)-1)]), method="bounded", options={"xatol": 1e-10})
+        return r.fun, r.x
+
+    def transition(self, eta, T0=1.0):
+        Q = eta * self.d * T0
+        if eta <= 1: return T0, 0.0
+        Tt = brentq(lambda T: self.fmin(T, T0, Q)[0], T0 * 1.0000001, T0 * 20, xtol=1e-10)
+        return Tt, self.fmin(Tt * (1 - 1e-9), T0, Q)[1]
+
+    def eta_for_sig(self, sj, eta_max=60):
+        return brentq(lambda e: self.transition(e)[1] - sj, 1.05, eta_max, xtol=1e-6)
+
+    def couplings(self, sj, a, TN, B):
+        """η_tot, T0, |β| and η_vol for a jump σ_j, slope a [K/GPa], T_N [K], bulk modulus B [Pa]; β calibrated so
+        that the first-order model reproduces dT_N/dP (as in part (1))."""
+        eta = self.eta_for_sig(sj); g, _ = self.transition(eta); T0 = TN / g
+        K = 1 / B; b = a * 1e-9 * self.Ds(sj) / (K * self.c * T0 * sj**2)
+        return eta, T0, b, K * self.c**2 * T0 * b**2 * RV / (2 * self.d)
+
+
+# S = 3/2, the model of parts (1) and (2).
+S = 1.5
+MF = SpinMF(S)
+c, d, Ds, transition, eta_for_sig = MF.c, MF.d, MF.Ds, MF.transition, MF.eta_for_sig
 
 out("Step 5 — interpretive mean field (paired source sets only)")
 out(f"S = 3/2: c = {c:.3f}, d = {d:.4f}, Bean–Rodbell prefactor c²/(2d) = {c*c/(2*d):.3f}")
@@ -95,4 +131,54 @@ out("Reading (hedged): the calorimetric jump is ~59 % of R ln 4 and 11-26 % belo
 out("mean-field value. That is consistent with entropy already removed above T_N by paramagnetic short-range")
 out("order in a strongly frustrated lattice (|θ_p|/T_N ≈ 6-9; θ_p = -1650 to -2600 K, Chaussy), and with the")
 out("broad tails. The single-order-parameter mean field cannot capture this; it is stated as a limitation.")
+
+# ---------------------------------------------------------------- (3) spin dependence of η_vol
+out("")
+out("(3) Spin dependence of η_vol: the free energy, the calibration of β and the numerical procedure of (1), with the")
+out("    S = 3/2 Brillouin entropy replaced by that of S = 1, 5/2 or classical (Langevin) spins. ΔV/V is the volume jump the")
+out("    calibrated model implies, a·R·Ds(σ_j)/V_m (Clausius-Clapeyron with the model's own ΔS_t); measured 0.55-0.62 %.")
+out("    'unreachable': σ_j lies above the largest jump the model gives for η_tot ≤ 60 (the search limit of (1)).")
+SPINS = (1.0, 1.5, 2.5, "classical")
+models = {}
+for Sx in SPINS:
+    mx = MF if Sx == 1.5 else SpinMF(Sx)
+    smax = mx.transition(59.9)[1]
+    models[Sx] = (mx, smax)
+    lab = "classical" if Sx == "classical" else f"S = {Sx:g}"
+    full = "diverges (classical)" if Sx == "classical" else f"R ln(2S+1) = {R*np.log(2*Sx+1):.2f} J/mol/K"
+    out(f"  {lab:10s}: c = {mx.c:.3f}, d = {mx.d:.4f}, c²/(2d) = {mx.c**2/(2*mx.d):.3f}; full spin entropy {full}; "
+        f"largest σ_j (η_tot = 60) = {smax:.3f}")
+out("  σ_j fitted to ΔS_t (the procedure of (1)); B = 257-262 GPa:")
+out(f"  {'model':10s} {'set':8s} {'σ_j':>6s} {'η_tot':>6s} {'T0(K)':>7s} {'|β|':>6s} {'η_vol (B 257-262)':>18s} {'η_vol/η_tot':>12s} {'ΔV/V (%)':>9s}")
+for Sx in SPINS:
+    mx, smax = models[Sx]
+    lab = "classical" if Sx == "classical" else f"S = {Sx:g}"
+    for name, (dS, a, TN) in (("Chaussy", (6.80, 9.0, 281.65)), ("Browne", (8.58, 7.41, 287.0))):
+        sj = brentq(lambda s_: R * mx.Ds(s_) - dS, 0.3, 0.999)
+        if sj > smax:
+            out(f"  {lab:10s} {name:8s} {sj:6.3f}   unreachable: the fitted σ_j exceeds the largest jump {smax:.3f}")
+            continue
+        ev = [mx.couplings(sj, a, TN, B) for B in (257e9, 262e9)]
+        eta, T0, b = ev[0][:3]
+        out(f"  {lab:10s} {name:8s} {sj:6.3f} {eta:6.2f} {T0:7.1f} {b:6.1f} {ev[0][3]:8.3f}-{ev[1][3]:<8.3f} "
+            f"{ev[0][3]/eta:6.3f}-{ev[1][3]/eta:.3f} {100*a*1e-9*R*mx.Ds(sj)/Vm:9.3f}")
+out("  σ_j fixed at 0.93 (Browne's σ_c and the neutron moment); B = 257-262 GPa:")
+out(f"  {'model':10s} {'slope set':28s} {'η_tot':>6s} {'η_vol (B 257-262)':>18s} {'model ΔS_t':>11s} {'ΔV/V (%)':>9s}")
+for Sx in SPINS:
+    mx, smax = models[Sx]
+    lab = "classical" if Sx == "classical" else f"S = {Sx:g}"
+    for name, (a, TN) in (("Chaussy (a 9.0, T_N 281.65)", (9.0, 281.65)), ("Browne (a 7.41, T_N 287)", (7.41, 287.0))):
+        if 0.93 > smax:
+            out(f"  {lab:10s} {name:28s} unreachable: σ_j = 0.93 exceeds the largest jump {smax:.3f}")
+            continue
+        ev = [mx.couplings(0.93, a, TN, B) for B in (257e9, 262e9)]
+        out(f"  {lab:10s} {name:28s} {ev[0][0]:6.2f} {ev[0][3]:8.3f}-{ev[1][3]:<8.3f} {R*mx.Ds(0.93):8.2f} J/mol/K "
+            f"{100*a*1e-9*R*mx.Ds(0.93)/Vm:7.3f}")
+cl, cl_smax = models["classical"]
+ev = cl.couplings(0.856, 9.0, 281.65, 257e9)
+out(f"  classical, σ_j = 0.856 (the S = 3/2 Chaussy value; Chaussy a, B = 257 GPa): η_tot = {ev[0]:.2f}, η_vol = {ev[3]:.3f}, "
+    f"model ΔS_t {R*cl.Ds(0.856):.2f} J/mol/K, ΔV/V {100*9.0e-9*R*cl.Ds(0.856)/Vm:.3f} %")
+out("Reading: with σ_j fitted to the measured ΔS_t, η_vol stays far below 1 for every spin model; the 'below 0.6 for")
+out("σ_j = 0.856-0.949' bound of the scan in (1) is specific to S = 3/2. A σ_j fixed near the model's saturation raises")
+out("η_vol only where the model's own ΔS_t and ΔV/V exceed the measured values.")
 (ROOT / "results/step5_interpretation.txt").write_text("\n".join(lines) + "\n")

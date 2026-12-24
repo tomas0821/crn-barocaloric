@@ -33,3 +33,36 @@ Reading (hedged): the calorimetric jump is ~59 % of R ln 4 and 11-26 % below the
 mean-field value. That is consistent with entropy already removed above T_N by paramagnetic short-range
 order in a strongly frustrated lattice (|θ_p|/T_N ≈ 6-9; θ_p = -1650 to -2600 K, Chaussy), and with the
 broad tails. The single-order-parameter mean field cannot capture this; it is stated as a limitation.
+
+(3) Spin dependence of η_vol: the free energy, the calibration of β and the numerical procedure of (1), with the
+    S = 3/2 Brillouin entropy replaced by that of S = 1, 5/2 or classical (Langevin) spins. ΔV/V is the volume jump the
+    calibrated model implies, a·R·Ds(σ_j)/V_m (Clausius-Clapeyron with the model's own ΔS_t); measured 0.55-0.62 %.
+    'unreachable': σ_j lies above the largest jump the model gives for η_tot ≤ 60 (the search limit of (1)).
+  S = 1     : c = 0.750, d = 0.1406, c²/(2d) = 2.000; full spin entropy R ln(2S+1) = 9.13 J/mol/K; largest σ_j (η_tot = 60) = 0.979
+  S = 1.5   : c = 0.900, d = 0.1836, c²/(2d) = 2.206; full spin entropy R ln(2S+1) = 11.53 J/mol/K; largest σ_j (η_tot = 60) = 0.971
+  S = 2.5   : c = 1.071, d = 0.2427, c²/(2d) = 2.365; full spin entropy R ln(2S+1) = 14.90 J/mol/K; largest σ_j (η_tot = 60) = 0.956
+  classical : c = 1.500, d = 0.4500, c²/(2d) = 2.500; full spin entropy diverges (classical); largest σ_j (η_tot = 60) = 0.870
+  σ_j fitted to ΔS_t (the procedure of (1)); B = 257-262 GPa:
+  model      set         σ_j  η_tot   T0(K)    |β|  η_vol (B 257-262)  η_vol/η_tot  ΔV/V (%)
+  S = 1      Chaussy   0.922   5.54   192.2   15.5    0.276-0.282     0.050-0.051     0.570
+  S = 1      Browne    0.988   unreachable: the fitted σ_j exceeds the largest jump 0.979
+  S = 1.5    Chaussy   0.856   3.48   229.8   12.5    0.238-0.243     0.068-0.070     0.570
+  S = 1.5    Browne    0.928   7.45   165.5   15.3    0.258-0.263     0.035-0.035     0.592
+  S = 2.5    Chaussy   0.792   2.80   245.0   11.5    0.230-0.234     0.082-0.084     0.570
+  S = 2.5    Browne    0.864   4.45   211.5   11.6    0.204-0.208     0.046-0.047     0.592
+  classical  Chaussy   0.675   2.43   253.5   10.9    0.228-0.233     0.094-0.096     0.570
+  classical  Browne    0.738   3.41   233.1   10.3    0.187-0.191     0.055-0.056     0.592
+  σ_j fixed at 0.93 (Browne's σ_c and the neutron moment); B = 257-262 GPa:
+  model      slope set                     η_tot  η_vol (B 257-262)  model ΔS_t  ΔV/V (%)
+  S = 1      Chaussy (a 9.0, T_N 281.65)    6.23    0.298-0.304        6.99 J/mol/K   0.585
+  S = 1      Browne (a 7.41, T_N 287)       6.23    0.198-0.202        6.99 J/mol/K   0.482
+  S = 1.5    Chaussy (a 9.0, T_N 281.65)    7.75    0.399-0.407        8.64 J/mol/K   0.724
+  S = 1.5    Browne (a 7.41, T_N 287)       7.75    0.265-0.270        8.64 J/mol/K   0.596
+  S = 2.5    Chaussy (a 9.0, T_N 281.65)   12.26    0.644-0.657       10.79 J/mol/K   0.904
+  S = 2.5    Browne (a 7.41, T_N 287)      12.26    0.429-0.437       10.79 J/mol/K   0.744
+  classical  Chaussy (a 9.0, T_N 281.65)  unreachable: σ_j = 0.93 exceeds the largest jump 0.870
+  classical  Browne (a 7.41, T_N 287)     unreachable: σ_j = 0.93 exceeds the largest jump 0.870
+  classical, σ_j = 0.856 (the S = 3/2 Chaussy value; Chaussy a, B = 257 GPa): η_tot = 21.04, η_vol = 1.194, model ΔS_t 13.56 J/mol/K, ΔV/V 1.136 %
+Reading: with σ_j fitted to the measured ΔS_t, η_vol stays far below 1 for every spin model; the 'below 0.6 for
+σ_j = 0.856-0.949' bound of the scan in (1) is specific to S = 3/2. A σ_j fixed near the model's saturation raises
+η_vol only where the model's own ΔS_t and ΔV/V exceed the measured values.

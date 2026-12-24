@@ -16,4 +16,4 @@ States at T: A = warming@0, B = cooling@P, C = cooling@0, D = warming@P. Cross-b
    T_i windows: ΔS_w (278.23, 280.93); ΔS_c (282.23, 284.93); cycle A<->B empty (aP < h)
 
 Bound check, P = 0-2 GPa (0.01 GPa), T = 250-330 K (0.01 K): max(|cross-branch| - |overlap|) = 0.00e+00 J/kg/K (holds)
-Reversible fraction (transition part), 0.005 GPa grid: cross-branch is exactly 0 for aP <= h (max over P <= 0.444 GPa: 0.0e+00); 1 % onset cross-branch 0.455 GPa, overlap 0.015 GPa; the overlap has no threshold (f = 0.0040 at 0.005 GPa and 0.0081 at 0.010 GPa, linear in P)
+Reversible fraction (transition part), 0.005 GPa grid: cross-branch is exactly 0 for aP <= h (max over P <= 0.444 GPa: 0.0e+00); 1 % onset cross-branch 0.453 GPa, overlap 0.012 GPa; the overlap has no threshold (f = 0.0040 at 0.005 GPa and 0.0081 at 0.010 GPa, linear in P)

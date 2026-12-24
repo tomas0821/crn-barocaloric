@@ -1,4 +1,4 @@
-"""Step 10 (revision R1.2b/R1.2c): entropy-temperature schematic of the two reversibility constructions.
+"""Step 10: entropy-temperature schematic of the two reversibility constructions.
 
 Built from the real anomaly: the digitized Chaussy C_p excess over baseline B1 (step3.chaussy_shape),
 rescaled to the calorimetric ΔS_t (29 J/g), with a = 9.0 K/GPa and h = 4 K (the illustrative inputs of
@@ -15,7 +15,7 @@ after the first runs between A and B.
 Overlap construction (Baro.dS_rev_overlap): min(|ΔS_w|, |ΔS_c|), with the single-branch changes
 ΔS_w = D - A and ΔS_c = B - C.
 
-Independent-region picture (checks/construction.md, R1.2b). Region i disorders on warming at T_i (P = 0)
+Independent-region picture. Region i disorders on warming at T_i (P = 0)
 and orders on cooling at T_i - h; pressure shifts both by aP. At fixed T:
     regions that cycle between A and B:          T - aP + h < T_i < T      (empty if aP < h)
     regions counted by ΔS_w (one-shot, release): T - aP     < T_i < T
@@ -34,7 +34,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from baro import Baro
+from baro import Baro, first_crossing
 import step3_montecarlo as s3
 import figstyle as fs
 import matplotlib.pyplot as plt
@@ -97,7 +97,7 @@ def main():
     Pg = np.round(np.arange(0.0, 1.0001, 0.005), 3)
     f_cb = np.array([np.abs(b.dS_rev_trans(TG, p)).max() for p in Pg]) / b.dS
     f_ov = np.array([np.abs(b.dS_rev_overlap(TG, p)).max() for p in Pg]) / b.dS
-    first = lambda f, th: Pg[np.argmax(f >= th)] if np.any(f >= th) else np.nan
+    first = lambda f, th: first_crossing(Pg, f, th)      # interpolated between grid points
     out(f"Reversible fraction (transition part), 0.005 GPa grid: cross-branch is exactly 0 for aP <= h "
         f"(max over P <= {H / A_SLOPE:.3f} GPa: {f_cb[Pg <= H / A_SLOPE].max():.1e}); 1 % onset cross-branch "
         f"{first(f_cb, 0.01):.3f} GPa, overlap {first(f_ov, 0.01):.3f} GPa; the overlap has no threshold "

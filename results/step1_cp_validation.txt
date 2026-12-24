@@ -16,5 +16,6 @@ shortest intervals holding 50 % / 90 % of ΔS_t, and closed-form P50 / P90 = (h 
 
 paper: L = 29 J/g (anomaly area) = 457 cal/mol; Clapeyron 28 J/g; dS = 29/281.65 J/g/K = 6.80 J/mol/K = 103 J/kg/K
 excess peak (B1) = 59.8 cal/mol/K; FWHM = 5.30 K (5.80 .. 11.10 degC); effective width L/peak = 7.29 K
+raw (unbinned) trace, same B1 line: apex C_p 74.8 cal/mol/K, excess peak 64.2 cal/mol/K; width at half maximum 5.07 K (5.78 .. 10.85 degC); W50 4.37 K; dS 6.56 J/mol/K (binned grid: apex 70.3, half-maximum width 5.30 K, dS 6.47 J/mol/K)
 fraction of B1 anomaly area within +-5 K of the peak: 0.74
 background C_p at T_peak (B1): 10.55 cal/mol/K = 44.1 J/mol/K  -> lattice+electronic input for dT_ad

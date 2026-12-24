@@ -18,7 +18,7 @@
   |Δε| = 1.60 %: dT_N/dσ = 25.3 K/GPa (Chaussy ΔS_t) | 20.0 K/GPa (Browne ΔS_t)   vs hydrostatic 7.4-9 K/GPa
 == Chaussy set, uniaxial (N = 1000; |Δε| 1.38-1.53 %, h 2-5 K, σ_TN 0-1.5 K, linear α = α_V/3 ±10 %)
    dT_N/dσ [2.5,16,50,84,97.5]% = 21.7, 22.6, 23.5, 24.6, 25.4 K/GPa
-   onset = 0.16 GPa (68 %: 0.12-0.20); σ50 = 0.36 GPa (68 %: 0.31-0.40)
+   onset = 0.15 GPa (68 %: 0.11-0.19); σ50 = 0.35 GPa (68 %: 0.31-0.39)
    σ = 0.20 GPa: |ΔS_rev| median  15.0 J/kg/K (68 %: 2.4-25.7); ΔT_rev median 1.0 K (68 %: 0.2-1.8)
    σ = 0.30 GPa: |ΔS_rev| median  40.3 J/kg/K (68 %: 29.9-49.0); ΔT_rev median 3.0 K (68 %: 2.2-3.8)
    σ = 0.50 GPa: |ΔS_rev| median  69.9 J/kg/K (68 %: 65.7-73.1); ΔT_rev median 7.0 K (68 %: 6.1-7.8)
@@ -26,7 +26,7 @@
    σ = 1.00 GPa: |ΔS_rev| median  89.9 J/kg/K (68 %: 87.5-92.4); ΔT_rev median 16.6 K (68 %: 15.6-17.6)
 == Browne set, uniaxial (N = 1000; |Δε| 1.55-1.65 %, h 1.7-2 K, σ_TN 0-1.5 K, linear α = α_V/3 ±10 %)
    dT_N/dσ [2.5,16,50,84,97.5]% = 19.0, 19.5, 20.1, 20.7, 21.2 K/GPa
-   onset = 0.10 GPa (68 %: 0.10-0.11); σ50 = 0.33 GPa (68 %: 0.32-0.35)
+   onset = 0.10 GPa (68 %: 0.09-0.10); σ50 = 0.33 GPa (68 %: 0.31-0.35)
    σ = 0.20 GPa: |ΔS_rev| median  33.5 J/kg/K (68 %: 31.1-35.7); ΔT_rev median 1.9 K (68 %: 1.8-2.0)
    σ = 0.30 GPa: |ΔS_rev| median  59.5 J/kg/K (68 %: 56.2-62.0); ΔT_rev median 3.7 K (68 %: 3.5-3.8)
    σ = 0.50 GPa: |ΔS_rev| median  89.5 J/kg/K (68 %: 87.5-91.6); ΔT_rev median 7.2 K (68 %: 6.9-7.4)

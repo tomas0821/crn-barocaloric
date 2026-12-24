@@ -16,7 +16,7 @@ Nat. Commun. 10, 1803 (2019); Stern-Taulats et al., PRB 89, 214105 (2014)).
       ΔT_rev(T, P): solve S_c(T + ΔT, P) = S_h(T, 0)
   FIRST-APPLICATION / single-branch (an upper bound, not cyclic): S_h(T, P) − S_h(T, 0).
 - Reversible fraction f(P) = max_T |ΔS_rev,transition| / ΔS_tr. Onset, P50 and P90 are the pressures
-  where f first exceeds 0.01, 0.5 and 0.9.
+  where f first reaches 0.01, 0.5 and 0.9, interpolated linearly between grid points (baro.first_crossing).
 
 Parameter sets are PAIRED BY SOURCE. They are never mixed:
   "Chaussy": ΔS_tr = 6.80 J/mol/K (29 J/g calorimetric), a = 9.0 K/GPa, T_peak as digitized (281.95 K)
@@ -122,9 +122,8 @@ def analyse(name, params, h, lat_scale=1.0):
             dSrev_curves[p] = dSrev.copy(); dTrev_curves[p] = np.where(ok, dT, np.nan)
     good = np.isfinite(dTrev_max)
     dTrev_max = np.interp(P, P[good], dTrev_max[good])
-    def first(th):
-        j = np.where(f >= th)[0]
-        return P[j[0]] if j.size else np.nan
+    def first(th):                      # interpolated between grid points (baro.first_crossing)
+        return baro.first_crossing(P, f, th)
     return dict(f=f, dSrev_max=dSrev_max, dTrev_max=dTrev_max, dS1_max=dS1_max, onset=first(0.01),
                 P50=first(0.5), P90=first(0.9), curves=(dSrev_curves, dTrev_curves), info=info)
 
@@ -179,7 +178,7 @@ def main():
         ax.text(0.97, 0.05, f"{name}, $a$ = {SETS[name]['a']} K GPa$^{{-1}}$", transform=ax.transAxes, ha="right", fontsize=7,
                 bbox=dict(fc="white", ec="none", pad=1.0))
         ax.set_xlabel("$P$ (GPa)"); ax.set_xlim(0, 3); fs.panel(ax, "abc"[k], x=-0.12)
-        fs.measured_range(ax, label=(k == 0), text="extrapolated")   # R1.12: measured T_N(P) to 0.4 / 0.98 GPa
+        fs.measured_range(ax, label=(k == 0), text="extrapolated")   # measured T_N(P) to 0.4 / 0.98 GPa
     axs[0].set_ylabel(r"reversible fraction of $\Delta S_\mathrm{t}$")
     axs[0].legend(loc="upper left", fontsize=6.5, frameon=True, facecolor="white", edgecolor="none", framealpha=1.0)
     fig.tight_layout(); fs.save(fig, ROOT / "figures/step2_reversible_fraction"); plt.close(fig)
@@ -187,7 +186,7 @@ def main():
     r = results[("Chaussy", 4.0)]; dSc, dTc = r["curves"]
     fig, axs = plt.subplots(1, 2, figsize=(fs.FULL, 2.4))
     for p, col in zip(sorted(dSc), plt.cm.plasma(np.linspace(0, 0.85, len(dSc)))):
-        # R1.12: dashed where the pressure lies beyond the measured T_N(P) (0.98 GPa; boundary extrapolated).
+        # dashed where the pressure lies beyond the measured T_N(P) (0.98 GPa; boundary extrapolated).
         ls = "--" if p > fs.P_RIVADULLA else "-"
         axs[0].plot(TG, dSc[p] / 0.066003, ls, color=col, label=f"{p:.2f} GPa")
         axs[1].plot(TG, dTc[p], ls, color=col, label=f"{p:.2f} GPa")

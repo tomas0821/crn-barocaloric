@@ -20,7 +20,7 @@ def save(fig, path_without_ext):
     fig.savefig(f"{path_without_ext}.pdf")
     fig.savefig(f"{path_without_ext}.png", dpi=300)
 
-# Measured pressure range of T_N(P) (revision R1.12): Browne et al. 1971 measured to 0.4 GPa on the classic
+# Measured pressure range of T_N(P): Browne et al. 1971 measured to 0.4 GPa on the classic
 # CrN0.997 specimens; Rivadulla et al. 2009 to 0.98 GPa (their Fig. 4). Above 0.98 GPa the boundary is extrapolated.
 P_BROWNE, P_RIVADULLA = 0.4, 0.98
 

@@ -1,8 +1,8 @@
-Regression vs step 2 (Chaussy, h=4): onset/P50 = 0.46/0.96 GPa (step 2: 0.46/0.94); |dS_rev|@1 GPa = 59 J/kg/K (59); dT_rev@1 GPa = 4.5 K (4.5)
+Regression vs step 2 (Chaussy, h=4): onset/P50 = 0.45/0.94 GPa (step 2: 0.45/0.94); |dS_rev|@1 GPa = 59 J/kg/K (59); dT_rev@1 GPa = 4.5 K (4.5)
 
 == Chaussy, wide slope prior (with curvature) (N = 1500; ΔS_t (6.3, 7.0) J/mol/K, a0 = 9.0 ±10 %, b in [-0.8, 1.2] K/GPa², avg slope 0-1.8 GPa in [6.5, 11], h 2-5 K, σ_TN 0-1.5 K, α_V ±10 %, Δα_PM = 0.0e+00 1/K -> ΔS_t decline 0.0 %/GPa)
-   onset  [2.5,16,50,84,97.5]% = 0.24, 0.30, 0.40, 0.52, 0.58 GPa
-   P50    [2.5,16,50,84,97.5]% = 0.72, 0.80, 0.92, 1.06, 1.20 GPa
+   onset  [2.5,16,50,84,97.5]% = 0.23, 0.28, 0.39, 0.51, 0.57 GPa
+   P50    [2.5,16,50,84,97.5]% = 0.71, 0.79, 0.91, 1.04, 1.19 GPa
    P = 0.25 GPa: |ΔS_rev| median   0.8 J/kg/K (68 %: 0.8-0.9; 95 %: 0.7-2.1)
    P = 0.50 GPa: |ΔS_rev| median  14.3 J/kg/K (68 %: 1.9-26.1; 95 %: 1.6-31.9); ΔT_rev median 1.0 K (68 %: 0.7-1.8)
    P = 0.60 GPa: |ΔS_rev| median  25.1 J/kg/K (68 %: 13.0-36.5; 95 %: 5.5-42.6); ΔT_rev median 1.8 K (68 %: 0.9-2.6)
@@ -12,8 +12,8 @@ Regression vs step 2 (Chaussy, h=4): onset/P50 = 0.46/0.96 GPa (step 2: 0.46/0.9
    P = 2.00 GPa: |ΔS_rev| median  89.8 J/kg/K (68 %: 85.1-94.0; 95 %: 80.6-97.4); ΔT_rev median 13.0 K (68 %: 10.7-15.0)
 
 == Chaussy, narrow slope prior (N = 1500; ΔS_t (6.3, 7.0) J/mol/K, a (8.5, 9.5) K/GPa, no curvature, h 2-5 K, σ_TN 0-1.5 K, α_V ±10 %, Δα_PM = 0.0e+00 1/K -> ΔS_t decline 0.0 %/GPa)
-   onset  [2.5,16,50,84,97.5]% = 0.26, 0.30, 0.40, 0.52, 0.58 GPa
-   P50    [2.5,16,50,84,97.5]% = 0.74, 0.82, 0.92, 1.04, 1.12 GPa
+   onset  [2.5,16,50,84,97.5]% = 0.24, 0.29, 0.39, 0.51, 0.56 GPa
+   P50    [2.5,16,50,84,97.5]% = 0.73, 0.80, 0.91, 1.03, 1.11 GPa
    P = 0.25 GPa: |ΔS_rev| median   0.8 J/kg/K (68 %: 0.8-0.9; 95 %: 0.7-1.7)
    P = 0.50 GPa: |ΔS_rev| median  14.4 J/kg/K (68 %: 1.9-25.7; 95 %: 1.6-31.3); ΔT_rev median 1.0 K (68 %: 0.7-1.8)
    P = 0.60 GPa: |ΔS_rev| median  25.2 J/kg/K (68 %: 12.8-35.7; 95 %: 7.2-41.6); ΔT_rev median 1.8 K (68 %: 0.9-2.6)
@@ -23,8 +23,8 @@ Regression vs step 2 (Chaussy, h=4): onset/P50 = 0.46/0.96 GPa (step 2: 0.46/0.9
    P = 2.00 GPa: |ΔS_rev| median  89.4 J/kg/K (68 %: 86.4-92.7; 95 %: 84.3-95.0); ΔT_rev median 12.6 K (68 %: 11.6-13.5)
 
 == Browne, wide slope prior (with curvature) (N = 1500; ΔS_t (8.2, 8.9) J/mol/K, a0 = 7.41 ±10 %, b in [-0.8, 1.2] K/GPa², avg slope 0-1.8 GPa in [6.5, 11], h 1.7-2 K, σ_TN 0-1.5 K, α_V ±10 %, Δα_PM = 0.0e+00 1/K -> ΔS_t decline 0.0 %/GPa)
-   onset  [2.5,16,50,84,97.5]% = 0.24, 0.24, 0.26, 0.28, 0.30 GPa
-   P50    [2.5,16,50,84,97.5]% = 0.76, 0.80, 0.86, 0.94, 1.00 GPa
+   onset  [2.5,16,50,84,97.5]% = 0.22, 0.24, 0.25, 0.27, 0.29 GPa
+   P50    [2.5,16,50,84,97.5]% = 0.74, 0.79, 0.86, 0.93, 1.00 GPa
    P = 0.25 GPa: |ΔS_rev| median   0.9 J/kg/K (68 %: 0.8-2.4; 95 %: 0.7-4.1)
    P = 0.50 GPa: |ΔS_rev| median  31.6 J/kg/K (68 %: 27.6-35.7; 95 %: 24.7-38.9); ΔT_rev median 1.8 K (68 %: 1.6-2.0)
    P = 0.60 GPa: |ΔS_rev| median  42.8 J/kg/K (68 %: 38.3-47.7; 95 %: 34.7-51.4); ΔT_rev median 2.5 K (68 %: 2.2-2.8)
@@ -34,8 +34,8 @@ Regression vs step 2 (Chaussy, h=4): onset/P50 = 0.46/0.96 GPa (step 2: 0.46/0.9
    P = 2.00 GPa: |ΔS_rev| median 112.5 J/kg/K (68 %: 107.5-117.1; 95 %: 103.6-121.3); ΔT_rev median 12.8 K (68 %: 10.8-14.9)
 
 == Browne, narrow slope prior (N = 1500; ΔS_t (8.2, 8.9) J/mol/K, a (7.35, 7.47) K/GPa, no curvature, h 1.7-2 K, σ_TN 0-1.5 K, α_V ±10 %, Δα_PM = 0.0e+00 1/K -> ΔS_t decline 0.0 %/GPa)
-   onset  [2.5,16,50,84,97.5]% = 0.26, 0.26, 0.28, 0.28, 0.30 GPa
-   P50    [2.5,16,50,84,97.5]% = 0.86, 0.86, 0.90, 0.94, 0.98 GPa
+   onset  [2.5,16,50,84,97.5]% = 0.24, 0.25, 0.26, 0.27, 0.28 GPa
+   P50    [2.5,16,50,84,97.5]% = 0.84, 0.86, 0.88, 0.93, 0.96 GPa
    P = 0.25 GPa: |ΔS_rev| median   0.8 J/kg/K (68 %: 0.8-1.2; 95 %: 0.7-1.9)
    P = 0.50 GPa: |ΔS_rev| median  30.1 J/kg/K (68 %: 28.1-32.2; 95 %: 26.4-33.9); ΔT_rev median 1.7 K (68 %: 1.6-1.8)
    P = 0.60 GPa: |ΔS_rev| median  41.1 J/kg/K (68 %: 38.5-43.4; 95 %: 36.4-45.3); ΔT_rev median 2.4 K (68 %: 2.3-2.5)
@@ -44,53 +44,61 @@ Regression vs step 2 (Chaussy, h=4): onset/P50 = 0.46/0.96 GPa (step 2: 0.46/0.9
    P = 1.50 GPa: |ΔS_rev| median  98.1 J/kg/K (68 %: 95.6-100.9; 95 %: 93.8-102.6); ΔT_rev median 8.3 K (68 %: 8.2-8.4)
    P = 2.00 GPa: |ΔS_rev| median 109.9 J/kg/K (68 %: 107.1-112.9; 95 %: 105.9-114.4); ΔT_rev median 11.6 K (68 %: 11.5-11.7)
 
-== Chaussy, wide prior + PM-phase Δα = 5.0e-06 1/K (sensitivity) (N = 500; ΔS_t (6.3, 7.0) J/mol/K, a0 = 9.0 ±10 %, b in [-0.8, 1.2] K/GPa², avg slope 0-1.8 GPa in [6.5, 11], h 2-5 K, σ_TN 0-1.5 K, α_V ±10 %, Δα_PM = 5.0e-06 1/K -> ΔS_t decline 0.8 %/GPa)
-   onset  [2.5,16,50,84,97.5]% = 0.24, 0.30, 0.42, 0.52, 0.59 GPa
-   P50    [2.5,16,50,84,97.5]% = 0.73, 0.82, 0.94, 1.08, 1.18 GPa
-   P = 0.25 GPa: |ΔS_rev| median   1.0 J/kg/K (68 %: 1.0-1.1; 95 %: 0.9-2.3)
-   P = 0.50 GPa: |ΔS_rev| median  13.1 J/kg/K (68 %: 2.2-25.0; 95 %: 2.0-32.2); ΔT_rev median 0.9 K (68 %: 0.9-1.8)
-   P = 0.60 GPa: |ΔS_rev| median  23.9 J/kg/K (68 %: 12.6-35.5; 95 %: 5.2-43.0); ΔT_rev median 1.7 K (68 %: 1.1-2.6)
-   P = 0.75 GPa: |ΔS_rev| median  37.9 J/kg/K (68 %: 27.5-48.6; 95 %: 19.7-55.2); ΔT_rev median 2.8 K (68 %: 2.0-3.8)
-   P = 1.00 GPa: |ΔS_rev| median  59.0 J/kg/K (68 %: 50.4-66.5; 95 %: 42.0-71.5); ΔT_rev median 4.9 K (68 %: 3.9-5.9)
-   P = 1.50 GPa: |ΔS_rev| median  79.3 J/kg/K (68 %: 74.4-84.3; 95 %: 69.3-87.8); ΔT_rev median 8.8 K (68 %: 7.4-10.2)
-   P = 2.00 GPa: |ΔS_rev| median  89.5 J/kg/K (68 %: 85.1-93.9; 95 %: 80.7-97.6); ΔT_rev median 12.6 K (68 %: 10.7-14.9)
+== Chaussy, wide prior + PM-phase Δα = 5.0e-06 1/K (sensitivity) (N = 1500; the same 1500 draws as 'Chaussy, wide slope prior (with curvature)'; ΔS_t (6.3, 7.0) J/mol/K, a0 = 9.0 ±10 %, b in [-0.8, 1.2] K/GPa², avg slope 0-1.8 GPa in [6.5, 11], h 2-5 K, σ_TN 0-1.5 K, α_V ±10 %, Δα_PM = 5.0e-06 1/K -> ΔS_t decline 0.8 %/GPa)
+   onset  [2.5,16,50,84,97.5]% = 0.23, 0.28, 0.39, 0.51, 0.57 GPa
+   P50    [2.5,16,50,84,97.5]% = 0.72, 0.79, 0.91, 1.05, 1.20 GPa
+   paired shift of P50   (this set - base, per draw): median +0.0053 GPa (68 %: +0.0042 to +0.0068; mean +0.0055; max |shift| 0.0136) = +0.58 % (68 %: +0.51 to +0.68 %); medians 0.910 -> 0.915 GPa
+   paired shift of onset (this set - base, per draw): median +0.0000 GPa (68 %: +0.0000 to +0.0001; mean +0.0000; max |shift| 0.0001) = +0.01 % (68 %: +0.01 to +0.01 %); medians 0.393 -> 0.393 GPa
+   P = 0.25 GPa: |ΔS_rev| median   1.0 J/kg/K (68 %: 1.0-1.1; 95 %: 0.9-2.2)
+   P = 0.50 GPa: |ΔS_rev| median  14.5 J/kg/K (68 %: 2.3-26.3; 95 %: 2.0-32.0); ΔT_rev median 1.0 K (68 %: 0.9-1.8)
+   P = 0.60 GPa: |ΔS_rev| median  25.2 J/kg/K (68 %: 13.2-36.6; 95 %: 5.8-42.7); ΔT_rev median 1.8 K (68 %: 1.1-2.7)
+   P = 0.75 GPa: |ΔS_rev| median  39.3 J/kg/K (68 %: 27.9-49.5; 95 %: 19.8-55.6); ΔT_rev median 3.0 K (68 %: 2.1-3.9)
+   P = 1.00 GPa: |ΔS_rev| median  59.8 J/kg/K (68 %: 50.8-67.2; 95 %: 42.2-71.8); ΔT_rev median 5.0 K (68 %: 4.0-5.9)
+   P = 1.50 GPa: |ΔS_rev| median  79.9 J/kg/K (68 %: 74.8-84.4; 95 %: 69.0-87.7); ΔT_rev median 8.9 K (68 %: 7.5-10.3)
+   P = 2.00 GPa: |ΔS_rev| median  90.0 J/kg/K (68 %: 85.3-94.2; 95 %: 80.8-97.5); ΔT_rev median 13.0 K (68 %: 10.7-15.1)
 
-== Chaussy, wide prior + PM-phase Δα = 1.0e-05 1/K (sensitivity) (N = 500; ΔS_t (6.3, 7.0) J/mol/K, a0 = 9.0 ±10 %, b in [-0.8, 1.2] K/GPa², avg slope 0-1.8 GPa in [6.5, 11], h 2-5 K, σ_TN 0-1.5 K, α_V ±10 %, Δα_PM = 1.0e-05 1/K -> ΔS_t decline 1.6 %/GPa)
-   onset  [2.5,16,50,84,97.5]% = 0.24, 0.30, 0.40, 0.52, 0.58 GPa
-   P50    [2.5,16,50,84,97.5]% = 0.73, 0.82, 0.94, 1.06, 1.22 GPa
-   P = 0.25 GPa: |ΔS_rev| median   1.2 J/kg/K (68 %: 1.2-1.3; 95 %: 1.1-2.5)
-   P = 0.50 GPa: |ΔS_rev| median  14.4 J/kg/K (68 %: 2.7-25.5; 95 %: 2.4-32.8); ΔT_rev median 1.1 K (68 %: 1.0-1.8)
-   P = 0.60 GPa: |ΔS_rev| median  25.2 J/kg/K (68 %: 13.5-35.8; 95 %: 5.8-43.2); ΔT_rev median 1.8 K (68 %: 1.3-2.6)
-   P = 0.75 GPa: |ΔS_rev| median  39.1 J/kg/K (68 %: 27.5-48.7; 95 %: 19.8-55.6); ΔT_rev median 3.0 K (68 %: 2.1-3.8)
-   P = 1.00 GPa: |ΔS_rev| median  59.7 J/kg/K (68 %: 50.5-66.9; 95 %: 41.9-71.5); ΔT_rev median 4.9 K (68 %: 4.0-5.9)
-   P = 1.50 GPa: |ΔS_rev| median  79.9 J/kg/K (68 %: 75.0-84.2; 95 %: 69.1-87.4); ΔT_rev median 8.9 K (68 %: 7.5-10.4)
-   P = 2.00 GPa: |ΔS_rev| median  89.8 J/kg/K (68 %: 85.3-94.0; 95 %: 81.1-97.2); ΔT_rev median 12.9 K (68 %: 10.9-15.1)
+== Chaussy, wide prior + PM-phase Δα = 1.0e-05 1/K (sensitivity) (N = 1500; the same 1500 draws as 'Chaussy, wide slope prior (with curvature)'; ΔS_t (6.3, 7.0) J/mol/K, a0 = 9.0 ±10 %, b in [-0.8, 1.2] K/GPa², avg slope 0-1.8 GPa in [6.5, 11], h 2-5 K, σ_TN 0-1.5 K, α_V ±10 %, Δα_PM = 1.0e-05 1/K -> ΔS_t decline 1.6 %/GPa)
+   onset  [2.5,16,50,84,97.5]% = 0.23, 0.28, 0.39, 0.51, 0.57 GPa
+   P50    [2.5,16,50,84,97.5]% = 0.72, 0.80, 0.92, 1.06, 1.21 GPa
+   paired shift of P50   (this set - base, per draw): median +0.0107 GPa (68 %: +0.0086 to +0.0139; mean +0.0113; max |shift| 0.0280) = +1.18 % (68 %: +1.05 to +1.39 %); medians 0.910 -> 0.920 GPa
+   paired shift of onset (this set - base, per draw): median +0.0001 GPa (68 %: +0.0000 to +0.0001; mean +0.0001; max |shift| 0.0002) = +0.02 % (68 %: +0.01 to +0.02 %); medians 0.393 -> 0.393 GPa
+   P = 0.25 GPa: |ΔS_rev| median   1.2 J/kg/K (68 %: 1.2-1.3; 95 %: 1.1-2.3)
+   P = 0.50 GPa: |ΔS_rev| median  14.6 J/kg/K (68 %: 2.7-26.4; 95 %: 2.4-32.2); ΔT_rev median 1.1 K (68 %: 1.0-1.9)
+   P = 0.60 GPa: |ΔS_rev| median  25.4 J/kg/K (68 %: 13.4-36.8; 95 %: 6.0-42.9); ΔT_rev median 1.8 K (68 %: 1.3-2.7)
+   P = 0.75 GPa: |ΔS_rev| median  39.5 J/kg/K (68 %: 28.1-49.7; 95 %: 20.0-55.7); ΔT_rev median 3.0 K (68 %: 2.1-3.9)
+   P = 1.00 GPa: |ΔS_rev| median  59.9 J/kg/K (68 %: 51.1-67.3; 95 %: 42.5-72.0); ΔT_rev median 5.0 K (68 %: 4.0-6.0)
+   P = 1.50 GPa: |ΔS_rev| median  80.0 J/kg/K (68 %: 75.0-84.5; 95 %: 69.2-87.8); ΔT_rev median 9.0 K (68 %: 7.6-10.4)
+   P = 2.00 GPa: |ΔS_rev| median  90.1 J/kg/K (68 %: 85.4-94.3; 95 %: 80.9-97.7); ΔT_rev median 13.1 K (68 %: 10.8-15.1)
 
-== Browne, wide prior + PM-phase Δα = 5.0e-06 1/K (sensitivity) (N = 500; ΔS_t (8.2, 8.9) J/mol/K, a0 = 7.41 ±10 %, b in [-0.8, 1.2] K/GPa², avg slope 0-1.8 GPa in [6.5, 11], h 1.7-2 K, σ_TN 0-1.5 K, α_V ±10 %, Δα_PM = 5.0e-06 1/K -> ΔS_t decline 0.6 %/GPa)
-   onset  [2.5,16,50,84,97.5]% = 0.24, 0.24, 0.26, 0.28, 0.30 GPa
-   P50    [2.5,16,50,84,97.5]% = 0.76, 0.80, 0.86, 0.94, 1.00 GPa
-   P = 0.25 GPa: |ΔS_rev| median   1.1 J/kg/K (68 %: 1.0-2.6; 95 %: 0.9-4.2)
-   P = 0.50 GPa: |ΔS_rev| median  32.0 J/kg/K (68 %: 28.2-36.0; 95 %: 25.1-39.1); ΔT_rev median 1.8 K (68 %: 1.6-2.0)
-   P = 0.60 GPa: |ΔS_rev| median  43.4 J/kg/K (68 %: 38.9-47.9; 95 %: 35.5-51.8); ΔT_rev median 2.5 K (68 %: 2.3-2.8)
-   P = 0.75 GPa: |ΔS_rev| median  57.8 J/kg/K (68 %: 52.7-62.8; 95 %: 48.3-67.4); ΔT_rev median 3.6 K (68 %: 3.3-3.9)
-   P = 1.00 GPa: |ΔS_rev| median  79.1 J/kg/K (68 %: 73.5-84.0; 95 %: 68.5-88.3); ΔT_rev median 5.4 K (68 %: 4.9-5.9)
-   P = 1.50 GPa: |ΔS_rev| median 101.1 J/kg/K (68 %: 96.8-105.1; 95 %: 92.8-109.4); ΔT_rev median 9.1 K (68 %: 8.0-10.2)
-   P = 2.00 GPa: |ΔS_rev| median 113.0 J/kg/K (68 %: 108.2-117.3; 95 %: 104.2-121.2); ΔT_rev median 13.0 K (68 %: 11.0-14.8)
+== Browne, wide prior + PM-phase Δα = 5.0e-06 1/K (sensitivity) (N = 1500; the same 1500 draws as 'Browne, wide slope prior (with curvature)'; ΔS_t (8.2, 8.9) J/mol/K, a0 = 7.41 ±10 %, b in [-0.8, 1.2] K/GPa², avg slope 0-1.8 GPa in [6.5, 11], h 1.7-2 K, σ_TN 0-1.5 K, α_V ±10 %, Δα_PM = 5.0e-06 1/K -> ΔS_t decline 0.6 %/GPa)
+   onset  [2.5,16,50,84,97.5]% = 0.22, 0.24, 0.25, 0.27, 0.29 GPa
+   P50    [2.5,16,50,84,97.5]% = 0.75, 0.79, 0.86, 0.94, 1.00 GPa
+   paired shift of P50   (this set - base, per draw): median +0.0044 GPa (68 %: +0.0036 to +0.0055; mean +0.0045; max |shift| 0.0075) = +0.52 % (68 %: +0.46 to +0.59 %); medians 0.856 -> 0.860 GPa
+   paired shift of onset (this set - base, per draw): median +0.0000 GPa (68 %: +0.0000 to +0.0000; mean +0.0000; max |shift| 0.0000) = +0.01 % (68 %: +0.01 to +0.01 %); medians 0.255 -> 0.255 GPa
+   P = 0.25 GPa: |ΔS_rev| median   1.1 J/kg/K (68 %: 1.0-2.5; 95 %: 0.9-4.2)
+   P = 0.50 GPa: |ΔS_rev| median  31.7 J/kg/K (68 %: 27.8-35.9; 95 %: 24.8-39.0); ΔT_rev median 1.8 K (68 %: 1.6-2.0)
+   P = 0.60 GPa: |ΔS_rev| median  43.0 J/kg/K (68 %: 38.5-47.8; 95 %: 34.9-51.6); ΔT_rev median 2.5 K (68 %: 2.2-2.8)
+   P = 0.75 GPa: |ΔS_rev| median  57.3 J/kg/K (68 %: 52.2-63.0; 95 %: 48.0-67.1); ΔT_rev median 3.6 K (68 %: 3.2-4.0)
+   P = 1.00 GPa: |ΔS_rev| median  78.4 J/kg/K (68 %: 72.9-84.2; 95 %: 68.3-88.4); ΔT_rev median 5.4 K (68 %: 4.8-6.0)
+   P = 1.50 GPa: |ΔS_rev| median 100.8 J/kg/K (68 %: 96.0-105.2; 95 %: 92.2-109.2); ΔT_rev median 9.1 K (68 %: 7.9-10.3)
+   P = 2.00 GPa: |ΔS_rev| median 112.6 J/kg/K (68 %: 107.7-117.2; 95 %: 103.8-121.4); ΔT_rev median 12.9 K (68 %: 10.8-14.9)
 
-== Browne, wide prior + PM-phase Δα = 1.0e-05 1/K (sensitivity) (N = 500; ΔS_t (8.2, 8.9) J/mol/K, a0 = 7.41 ±10 %, b in [-0.8, 1.2] K/GPa², avg slope 0-1.8 GPa in [6.5, 11], h 1.7-2 K, σ_TN 0-1.5 K, α_V ±10 %, Δα_PM = 1.0e-05 1/K -> ΔS_t decline 1.3 %/GPa)
-   onset  [2.5,16,50,84,97.5]% = 0.24, 0.24, 0.26, 0.28, 0.30 GPa
-   P50    [2.5,16,50,84,97.5]% = 0.76, 0.80, 0.88, 0.96, 1.02 GPa
-   P = 0.25 GPa: |ΔS_rev| median   1.3 J/kg/K (68 %: 1.2-2.5; 95 %: 1.1-4.2)
-   P = 0.50 GPa: |ΔS_rev| median  31.7 J/kg/K (68 %: 27.7-35.8; 95 %: 24.5-39.8); ΔT_rev median 1.8 K (68 %: 1.6-2.0)
-   P = 0.60 GPa: |ΔS_rev| median  42.9 J/kg/K (68 %: 38.4-47.6; 95 %: 34.7-52.4); ΔT_rev median 2.5 K (68 %: 2.3-2.8)
-   P = 0.75 GPa: |ΔS_rev| median  57.4 J/kg/K (68 %: 51.9-63.0; 95 %: 47.8-68.1); ΔT_rev median 3.6 K (68 %: 3.2-3.9)
-   P = 1.00 GPa: |ΔS_rev| median  78.7 J/kg/K (68 %: 72.3-84.4; 95 %: 68.3-89.2); ΔT_rev median 5.3 K (68 %: 4.8-6.0)
-   P = 1.50 GPa: |ΔS_rev| median 101.0 J/kg/K (68 %: 96.1-105.2; 95 %: 92.5-109.2); ΔT_rev median 9.0 K (68 %: 7.9-10.3)
-   P = 2.00 GPa: |ΔS_rev| median 113.0 J/kg/K (68 %: 107.9-117.6; 95 %: 104.3-121.4); ΔT_rev median 12.8 K (68 %: 11.0-15.0)
+== Browne, wide prior + PM-phase Δα = 1.0e-05 1/K (sensitivity) (N = 1500; the same 1500 draws as 'Browne, wide slope prior (with curvature)'; ΔS_t (8.2, 8.9) J/mol/K, a0 = 7.41 ±10 %, b in [-0.8, 1.2] K/GPa², avg slope 0-1.8 GPa in [6.5, 11], h 1.7-2 K, σ_TN 0-1.5 K, α_V ±10 %, Δα_PM = 1.0e-05 1/K -> ΔS_t decline 1.3 %/GPa)
+   onset  [2.5,16,50,84,97.5]% = 0.22, 0.24, 0.25, 0.27, 0.29 GPa
+   P50    [2.5,16,50,84,97.5]% = 0.75, 0.80, 0.86, 0.94, 1.01 GPa
+   paired shift of P50   (this set - base, per draw): median +0.0090 GPa (68 %: +0.0074 to +0.0111; mean +0.0092; max |shift| 0.0152) = +1.05 % (68 %: +0.93 to +1.20 %); medians 0.856 -> 0.865 GPa
+   paired shift of onset (this set - base, per draw): median +0.0000 GPa (68 %: +0.0000 to +0.0001; mean +0.0000; max |shift| 0.0001) = +0.02 % (68 %: +0.01 to +0.02 %); medians 0.255 -> 0.255 GPa
+   P = 0.25 GPa: |ΔS_rev| median   1.3 J/kg/K (68 %: 1.2-2.6; 95 %: 1.1-4.3)
+   P = 0.50 GPa: |ΔS_rev| median  31.9 J/kg/K (68 %: 28.0-36.0; 95 %: 25.0-39.2); ΔT_rev median 1.8 K (68 %: 1.6-2.1)
+   P = 0.60 GPa: |ΔS_rev| median  43.1 J/kg/K (68 %: 38.7-48.0; 95 %: 35.1-51.7); ΔT_rev median 2.5 K (68 %: 2.3-2.8)
+   P = 0.75 GPa: |ΔS_rev| median  57.5 J/kg/K (68 %: 52.4-63.2; 95 %: 48.2-67.2); ΔT_rev median 3.6 K (68 %: 3.2-4.0)
+   P = 1.00 GPa: |ΔS_rev| median  78.5 J/kg/K (68 %: 73.1-84.3; 95 %: 68.5-88.6); ΔT_rev median 5.4 K (68 %: 4.8-6.0)
+   P = 1.50 GPa: |ΔS_rev| median 101.0 J/kg/K (68 %: 96.1-105.4; 95 %: 92.4-109.3); ΔT_rev median 9.1 K (68 %: 7.9-10.3)
+   P = 2.00 GPa: |ΔS_rev| median 112.8 J/kg/K (68 %: 107.8-117.4; 95 %: 103.9-121.5); ΔT_rev median 12.9 K (68 %: 10.9-15.0)
 
 == Chaussy, wide slope prior, h 3-5 K (sensitivity) (N = 1500; ΔS_t (6.3, 7.0) J/mol/K, a0 = 9.0 ±10 %, b in [-0.8, 1.2] K/GPa², avg slope 0-1.8 GPa in [6.5, 11], h 3-5 K, σ_TN 0-1.5 K, α_V ±10 %, Δα_PM = 0.0e+00 1/K -> ΔS_t decline 0.0 %/GPa)
-   onset  [2.5,16,50,84,97.5]% = 0.34, 0.38, 0.46, 0.54, 0.60 GPa
-   P50    [2.5,16,50,84,97.5]% = 0.82, 0.88, 0.98, 1.10, 1.22 GPa
+   onset  [2.5,16,50,84,97.5]% = 0.33, 0.37, 0.45, 0.53, 0.59 GPa
+   P50    [2.5,16,50,84,97.5]% = 0.80, 0.87, 0.96, 1.08, 1.22 GPa
    P = 0.25 GPa: |ΔS_rev| median   0.8 J/kg/K (68 %: 0.8-0.9; 95 %: 0.7-0.9)
    P = 0.50 GPa: |ΔS_rev| median   8.0 J/kg/K (68 %: 1.7-16.3; 95 %: 1.6-22.5); ΔT_rev median 0.8 K (68 %: 0.7-1.1)
    P = 0.60 GPa: |ΔS_rev| median  19.1 J/kg/K (68 %: 10.1-27.2; 95 %: 3.8-33.8); ΔT_rev median 1.3 K (68 %: 0.9-1.9)
@@ -99,4 +107,4 @@ Regression vs step 2 (Chaussy, h=4): onset/P50 = 0.46/0.96 GPa (step 2: 0.46/0.9
    P = 1.50 GPa: |ΔS_rev| median  78.6 J/kg/K (68 %: 73.1-83.0; 95 %: 66.5-86.3); ΔT_rev median 8.5 K (68 %: 7.2-9.7)
    P = 2.00 GPa: |ΔS_rev| median  89.1 J/kg/K (68 %: 84.3-93.5; 95 %: 79.3-96.8); ΔT_rev median 12.4 K (68 %: 10.4-14.6)
 
-Isentrope solutions: 51,362,406, all bracketed; max |entropy-balance residual| = 1.5e-09 J/kg/K
+Isentrope solutions: 72,986,406, all bracketed; max |entropy-balance residual| = 1.5e-09 J/kg/K

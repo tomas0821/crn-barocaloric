@@ -4,7 +4,7 @@ Plotted as ΔT_N(P) = T_N(P) - T_N(0), so that sources with different T_N(0) can
   - Browne et al. 1971 (classic, CrN0.997): 0.735 K/kbar (warming), 0.747 K/kbar (cooling), to 0.4 GPa.
   - Chaussy et al. 1971: 0.9 K/kbar, quoted without a pressure range (drawn to 0.4 GPa, dashed beyond).
   - Rivadulla et al. 2009, Fig. 4: six T_N(P) points over 0.03-0.98 GPa (T_N 286.89-294.34 K, as measured
-    in reviews/verify_citations_2026-12-10.md). Least-squares slope 7.97 K/GPa (T_N(0) = 286.65 K,
+    in the published paper). Least-squares slope 7.97 K/GPa (T_N(0) = 286.65 K,
     d ln T_N/dP = 2.78e-2 /GPa; the paper states 2.77e-2), drawn over 0-0.98 GPa. The former
     "replot" (Shulumba et al. 2014, Fig. 5, 0.25-1.78 GPa) is no longer drawn: Rivadulla measured
     nothing above 0.98 GPa.

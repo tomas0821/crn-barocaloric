@@ -23,7 +23,7 @@ B = {
     "Mn3GaN":                 ((22.3, 22.3, 22.3), (65, 65, 65), None, 7.0, -1, "h n.v."),
     "Mn3NiN":                 ((43, 43, 43), (13.5, 13, 14), (8, 8, 8), 6.75, -1, "h = 8 K primary (Boldrin 2021 table lists 2 K from another sample)"),
     "Fe49Rh51":               ((12.5, 11.5, 13.5), (59, 54, 64), (10, 9.6, 10), 9.9, +1, "a: heating 54 / cooling 64"),
-    "MnCoGeB0.03":            ((47, 47, 47), (100, 100, 100), (18, 13, 18), 8.0, -1, "h: 13-18 K across samples"),
+    "MnCoGeB0.03":            ((47, 47, 47), (100, 100, 100), (13, 13, 18), 8.0, -1, "h: 13 K sample #4 (barocaloric), 18 K sample #2"),
     "Ni-Mn-In":               ((27, 24, 30), (18, 18, 18), None, 8.20, +1, "ΔS ±3; h n.v.; ΔS_t and slope not verified in the Nature full text (CSV flags)"),
     "NPG":                    ((372, 361, 383), (103, 93, 113), (20, 15, 25), 1.064, +1, "heat/cool ΔS and a; h 15-25 K: start-temperature (~15) vs peak (~24; Boldrin 2021: 25) hysteresis, both in the CSV"),
     "(MnNiSi)0.62(FeCoGe)0.38": ((62, 62, 62), (75, 75, 75), (15, 15, 15), 7.3, -1, "x = 0.38 (Samanta 2018)"),
@@ -34,7 +34,7 @@ B = {
 # Ni0.85Fe0.15S excluded: no ΔS_t verified. Its 52.8 J/kg/K is a barocaloric ΔS at 0.10 GPa (publisher abstract and
 # ESI Table S1), not a transition entropy; the full text was not consulted (CSV anchors).
 RHO_CRN = 4 * 66.003 / (6.02214076e23 * (4.148e-8) ** 3)       # g/cm^3 (x-ray, a = 4.148 Å)
-# Sharp peak alone (R1.9c): background B4 drawn across the sharp peak only, 5.45 J/mol/K = 82.5 J/kg/K
+# Sharp peak alone: background B4 drawn across the sharp peak only, 5.45 J/mol/K = 82.5 J/kg/K
 # (results/step1_cp_validation.txt). Shown as an extra open marker below the whole-anomaly Chaussy star.
 DS_SHARP = 82.5                                                  # J/kg/K
 CRN = {
@@ -76,11 +76,11 @@ def main():
              "Ni-Mn-In": "Ni–Mn–In", "NPG": "NPG", "(MnNiSi)0.62(FeCoGe)0.38": "MnNiSi–FeCoGe",
              "NdCu3Fe4O12": "NdCu$_3$Fe$_4$O$_{12}$", "Fe3(bntrz)6(tcnset)6 (SCO)": "SCO",
              "(NH4)2SO4": "(NH$_4$)$_2$SO$_4$",
-             # CrN entries carry provenance tags (R1.8a, R1.9b, R1.10); they are named in the legend, not in the panels.
+             # CrN entries carry provenance tags; they are named in the legend, not in the panels.
              "CrN hydrostatic (Chaussy set)": "CrN, $P$ (Chaussy, calorimetric)",
              "CrN hydrostatic (Browne set)": "CrN, $P$ (Browne, spin-only)",
              "CrN uniaxial <110> (CC estimate)": r"CrN, $\sigma\parallel\langle110\rangle$ (single-domain est.)"}
-    OFF_A = {"Mn3GaN": (5, -2), "Mn3NiN": (5, -3), "Fe49Rh51": (6, 3), "MnCoGeB0.03": (5, -9), "Ni-Mn-In": (5, -3),
+    OFF_A = {"Mn3GaN": (5, -2), "Mn3NiN": (5, -3), "Fe49Rh51": (7, -4), "MnCoGeB0.03": (5, -9), "Ni-Mn-In": (5, -3),
              "NPG": (5, 1), "(MnNiSi)0.62(FeCoGe)0.38": (-4, -3), "NdCu3Fe4O12": (5, 2), "Fe3(bntrz)6(tcnset)6 (SCO)": (-8, 6),
              "(NH4)2SO4": (-30, -12), "CrN hydrostatic (Chaussy set)": (-32, -13), "CrN hydrostatic (Browne set)": (-28, 7),
              "CrN uniaxial <110> (CC estimate)": (-26, 8)}
@@ -95,7 +95,7 @@ def main():
     def mfc(name, col):
         return "white" if ("uniaxial" in name or "Browne" in name) else col
     def sharp_marker(ax, x, y_whole, y_sharp):
-        """Sharp-peak-only value (R1.9c): small open star joined to the whole-anomaly Chaussy star by a dotted line."""
+        """Sharp-peak-only value: small open star joined to the whole-anomaly Chaussy star by a dotted line."""
         ax.plot([x, x], [y_sharp, y_whole], ":", color="tab:blue", lw=0.8, zorder=2)
         ax.plot(x, y_sharp, "*", ms=6.5, mfc="white", mec="tab:blue", mew=0.8, zorder=3)
     fig, axs = plt.subplots(1, 2, figsize=(fs.FULL, 3.3))

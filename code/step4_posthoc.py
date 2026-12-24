@@ -1,6 +1,6 @@
-"""Step 4 POST-HOC diagnostics. Not part of the pre-registered test; these were run after its result was known.
+"""Step 4 POST-HOC diagnostics. Not part of the held-out test; these were run after its result was known.
 
-The pre-registered blind validation (step4_validation.py) failed two sub-criteria:
+The held-out validation (step4_validation.py) failed two sub-criteria:
   C1 (FeRh): the lowest-pressure HEATING curve (0.0323 GPa): measured peak |ΔS| 0.60 vs predicted 5.72 J/kg/K.
   C4 (Mn3NiN): |ΔS| under-predicted by 27 % and 22 % at 0.11 and 0.14 GPa.
 Diagnosis, written down after the fact:
@@ -27,7 +27,7 @@ lines = []
 def out(s=""):
     print(s); lines.append(s)
 
-out("Step 4 POST-HOC diagnostics (not part of the pre-registered test)")
+out("Step 4 POST-HOC diagnostics (not part of the held-out test)")
 t3 = rows("ferh_fig3a_Tt_vs_P.csv")
 hp = [(float(x[1]), float(x[2])) for x in t3 if x[0] == "heating"]
 out("D1 FeRh heating T_peak vs P (Fig. 3a): " + "; ".join(f"{p:.3f} kbar -> {t:.2f} K" for p, t in hp[:4]))

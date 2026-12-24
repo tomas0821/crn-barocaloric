@@ -1,4 +1,4 @@
-Step 4, post hoc: cross-branch construction (Eq. 3) scored on FeRh. NOT part of the pre-specified criteria.
+Step 4, post hoc: cross-branch construction (Eq. 3) scored on FeRh. NOT part of the held-out test (criteria C1-C4).
 FeRh h/FWHM = 9.6/2.46 K (CrN: 3-5/5.3 K)
 == target A: ambient gap from Fig. 1 thermograms (signed, ±5 K) (max gap 12.50 J/kg/K)
  p (GPa) |  max|ΔS_x| measured  predicted Eq.(3)   diff
@@ -42,7 +42,8 @@ FeRh h/FWHM = 9.6/2.46 K (CrN: 3-5/5.3 K)
 
 == CrN (Chaussy set, central inputs a = 9.0 K/GPa, no curvature): reversible fraction, transition part only
  h (K) |  overlap onset/P50 (GPa) |  cross-branch onset/P50 (GPa)
-   2.0 |       0.02 / 0.56        |          0.24 / 0.74         
-   3.0 |       0.02 / 0.62        |          0.36 / 0.84         
-   4.0 |       0.02 / 0.68        |          0.46 / 0.96         
-   5.0 |       0.02 / 0.76        |          0.58 / 1.06         
+   2.0 |       0.01 / 0.54        |          0.23 / 0.72         
+   3.0 |       0.01 / 0.61        |          0.34 / 0.83         
+   4.0 |       0.01 / 0.68        |          0.45 / 0.94         
+   5.0 |       0.02 / 0.75        |          0.56 / 1.05         
+FeRh overlap prediction (figure S2, dashed): ΔS_t/2 reached at 0.150 GPa (step4_validation.py C2: same construction); at 0.162 GPa 7.53 J/kg/K

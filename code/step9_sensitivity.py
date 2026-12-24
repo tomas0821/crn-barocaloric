@@ -25,9 +25,14 @@ every isentrope. Units are per kg.
 (D) Pressure-dependent profile (h = 3.5 K): (i) entropy lost from the conversion, k(P) = 1 - xP applied to the
     converted entropy only (Baro's `c` is a different route, a PM-phase Δα that raises ΔS_rev and ΔT_rev, and
     is not used here); (ii) a cooling-branch profile whose FWHM grows linearly with P (Gaussian convolution,
-    ΔS_t kept); (iii) both.
+    ΔS_t kept); (iii) both; (iv) the same linear FWHM law realized by rescaling the profile about its peak,
+    which also allows a profile that narrows under pressure (x0.75 at 1 GPa; 2026-12 revision).
 (E) The linear lattice term -v α_V P against the exact -∫ V α_V dP, with a Murnaghan V(P) and an
     Anderson-Grüneisen α_V(P) = α_V(0) (V/V0)^δT.
+(F) Absolute numbers for a narrower (or wider) ambient profile, both source sets (2026-12 revision): the
+    measured profile rescaled about its peak by x1, x0.75, x0.5, x0.25 (ΔS_t kept), rigid shift, cross-branch;
+    Chaussy set (a = 9.0 K/GPa, 103 J/kg/K, h = 2, 3.5, 5 K) and Browne set (a = 7.41 K/GPa, 8.58 J/mol/K =
+    130 J/kg/K, shape moved to 287 K as in step 3, h = 1.85 K).
 
 Conventions: |ΔS_rev| values are totals (transition part plus the lattice term); f, onset (f = 0.01), P50 and
 P90 count the transition part only. ΔT_rev is the maximum over 240-330 K (step 2's window).
@@ -241,6 +246,10 @@ def section_A():
     gaps = {r["h"]: 100 * (r["p50_x"] - r["p50_o"]) / r["p50_x"] for r in scanA}
     gmax_h = max(gaps, key=gaps.get)
     cz = [gaps[h] for h in (2.0, 3.0, 4.0, 5.0)]
+    gb = []
+    for hb in (1.7, 1.85, 2.0):
+        rb = scan_row(EX1, hb); gb.append(f"h = {hb:g} K {100*(rb['p50_x']-rb['p50_o'])/rb['p50_x']:.1f} %")
+    out("Relative P50 gap at the Browne set's hysteresis (h/FWHM 0.32-0.38; the gap does not depend on a): " + ", ".join(gb))
     out(f"Relative P50 gap: Chaussy set (h = 2-5 K) {min(cz):.0f}-{max(cz):.0f} %; maximum of the h scan {gaps[gmax_h]:.0f} % "
         f"at h/FWHM = {gmax_h/W0:.2f}; at h = 20 K (h/FWHM = {20/W0:.2f}, nearest to FeRh's {H_FERH/W_FERH:.2f}) {gaps[20.0]:.0f} %")
     for p in (0.6, 1.0):
@@ -441,18 +450,29 @@ class ProfileUnderPressure:
         f(P) = max_T |min(0, X - S0)| / ΔS_t (fraction of the mass converted).
     Isentrope from the heating-branch state at (T, 0), the ordered fraction growing only:
         S_bg(T') - v α_V(T') P + k(P) min(0, X(T', P) - S0(T)) = S_bg(T).
-    With x = 0 and sigma = 0 this is Baro.dS_rev_trans + lat and Baro.dT_rev exactly."""
-    def __init__(self, base, Cex, x=0.0, sigma_of_P=None, cache=None):
+    With x = 0 and sigma = 0 this is Baro.dS_rev_trans + lat and Baro.dT_rev exactly.
+    scale_of_P (optional, instead of sigma_of_P): the cooling-branch profile is the ambient one rescaled about its
+    peak by the factor scale_of_P(P) (stretch(); ΔS_t kept), so its FWHM is exactly scale x the ambient FWHM. This
+    realizes the same FWHM(P) law for a profile that narrows (scale < 1), which a convolution cannot."""
+    def __init__(self, base, Cex, x=0.0, sigma_of_P=None, cache=None, scale_of_P=None):
         self.b, self.Cex, self.x = base, Cex, float(x)
         self.sig = sigma_of_P if sigma_of_P is not None else (lambda P: 0.0)
+        self.scale = scale_of_P
         self.cache = {} if cache is None else cache
+        if scale_of_P is not None:
+            assert sigma_of_P is None and np.array_equal(self.b.T, TF), "rescaling works on the TF table only"
 
     def S_P(self, T, P):
-        s = round(float(self.sig(P)), 6)
-        if s not in self.cache:
-            tab = cumint(gaussian_broaden(self.b.T, self.Cex, s) / self.b.T, self.b.T)
-            self.cache[s] = tab * self.b.dS / tab[-1]
-        return np.interp(T, self.b.T, self.cache[s], left=0.0, right=self.b.dS)
+        if self.scale is not None:
+            key = ("scale", round(float(self.scale(P)), 6))
+            prof = lambda: stretch(self.Cex, key[1])
+        else:
+            key = round(float(self.sig(P)), 6)
+            prof = lambda: gaussian_broaden(self.b.T, self.Cex, key)
+        if key not in self.cache:
+            tab = cumint(prof() / self.b.T, self.b.T)
+            self.cache[key] = tab * self.b.dS / tab[-1]
+        return np.interp(T, self.b.T, self.cache[key], left=0.0, right=self.b.dS)
 
     def k(self, P):
         return 1.0 - self.x * P
@@ -490,19 +510,28 @@ def section_D():
     out("J/kg/K by 0.56 GPa, -20 %); x = 0.25/GPa is the same loss per kelvin of shift (Mn3NiN 13.5 K/GPa, CrN 9.0 K/GPa).")
     out("(Baro's c, the Δα route, raises ΔS_rev and ΔT_rev and is not used.)")
     out(f"P grid {DP} GPa to {PGD[-1]:g} GPa.")
+    out("Second realization of the same law, FWHM(P) = FWHM(0) x (1 + (s - 1) P/GPa): the profile rescaled about its peak")
+    out("by 1 + (s - 1) P ('rescaled'; ΔS_t kept). It changes the width without the Gaussian tails of the convolution and")
+    out("allows narrowing: s = 0.75 is a profile 25 % narrower at 1 GPa (2026-12 revision). s = 1.5 and 2 are repeated with")
+    out("it, so that narrowing and broadening are compared under one law.")
     cache_lin = {1.5: {}, 2.0: {}}
     cache_gam = {1.5: {}, 2.0: {}}
+    cache_sc = {0.75: {}, 1.5: {}, 2.0: {}}
+    scl = lambda s1: (lambda P: 1.0 + (s1 - 1.0) * P)
     def scen_list():
-        return [("rigid shift (published)", 0.0, None, None),
-                ("ΔS_t lost from conversion, 10 %/GPa", 0.10, None, None),
-                ("ΔS_t lost from conversion, 25 %/GPa", 0.25, None, None),
-                ("ΔS_t lost from conversion, 37.5 %/GPa", 0.375, None, None),
-                ("width x1.5 at 1 GPa (linear), ΔS_t kept", 0.0, lin(1.5), cache_lin[1.5]),
-                ("width x2 at 1 GPa (linear), ΔS_t kept", 0.0, lin(2.0), cache_lin[2.0]),
-                ("37.5 %/GPa loss + width x2 at 1 GPa", 0.375, lin(2.0), cache_lin[2.0])]
-    def run(h, x, sig, cache):
+        return [("rigid shift (published)", 0.0, None, None, None),
+                ("ΔS_t lost from conversion, 10 %/GPa", 0.10, None, None, None),
+                ("ΔS_t lost from conversion, 25 %/GPa", 0.25, None, None, None),
+                ("ΔS_t lost from conversion, 37.5 %/GPa", 0.375, None, None, None),
+                ("width x1.5 at 1 GPa (linear), ΔS_t kept", 0.0, lin(1.5), cache_lin[1.5], None),
+                ("width x2 at 1 GPa (linear), ΔS_t kept", 0.0, lin(2.0), cache_lin[2.0], None),
+                ("width x0.75 at 1 GPa (linear, rescaled)", 0.0, None, cache_sc[0.75], scl(0.75)),
+                ("width x1.5 at 1 GPa (linear, rescaled)", 0.0, None, cache_sc[1.5], scl(1.5)),
+                ("width x2 at 1 GPa (linear, rescaled)", 0.0, None, cache_sc[2.0], scl(2.0)),
+                ("37.5 %/GPa loss + width x2 at 1 GPa", 0.375, lin(2.0), cache_lin[2.0], None)]
+    def run(h, x, sig, cache, scale=None):
         base = model(EX1, BG1, h, DS_CAL / M, PGD[-1])
-        pp = ProfileUnderPressure(base, EX1, x=x, sigma_of_P=sig, cache=cache)
+        pp = ProfileUnderPressure(base, EX1, x=x, sigma_of_P=sig, cache=cache, scale_of_P=scale)
         f = np.array([np.abs(pp.conv(TG, p)).max() for p in PGD]) / base.dS
         r = dict(on=first_crossing(PGD, f, 0.01), p50=first_crossing(PGD, f, 0.5))
         for p in (0.6, 1.0):
@@ -512,16 +541,18 @@ def section_D():
     hdr = (f"{'scenario':>42s} {'h':>4s} | {'onset':>5s} {'P50':>5s} | {'|ΔS_rev| 0.6':>12s} {'|ΔS_rev| 1':>12s} | "
            f"{'ΔT_rev 0.6':>10s} {'ΔT_rev 1':>8s}")
     res = {}
-    for h, names in ((3.5, None), (2.0, ("rigid", "x0.25", "w1.5", "w2")), (5.0, ("rigid", "x0.25", "w1.5", "w2"))):
+    sel = ("rigid", "x0.25", "w1.5", "w2", "n0.75")
+    for h, names in ((3.5, None), (2.0, sel), (5.0, sel)):
         out("")
         out(hdr)
         ref = None
-        for name, x, sig, cache in scen_list():
+        for name, x, sig, cache, scale in scen_list():
             short = {"rigid shift (published)": "rigid", "ΔS_t lost from conversion, 25 %/GPa": "x0.25",
-                     "width x1.5 at 1 GPa (linear), ΔS_t kept": "w1.5", "width x2 at 1 GPa (linear), ΔS_t kept": "w2"}.get(name)
+                     "width x1.5 at 1 GPa (linear), ΔS_t kept": "w1.5", "width x2 at 1 GPa (linear), ΔS_t kept": "w2",
+                     "width x0.75 at 1 GPa (linear, rescaled)": "n0.75"}.get(name)
             if names is not None and short not in names:
                 continue
-            r, base, pp = run(h, x, sig, cache)
+            r, base, pp = run(h, x, sig, cache, scale)
             res[(h, name)] = r
             if ref is None:
                 ref = r
@@ -542,6 +573,61 @@ def section_D():
         out(f"   width x{s1:g} at 1 GPa (sigma = {g1:.2f} K/GPa x P): P50 {r['p50']:.3f} GPa, |ΔS_rev| 0.6/1 GPa "
             f"{r['S0.6']:.1f}/{r['S1.0']:.1f} J/kg/K, ΔT_rev 0.6/1 GPa {r['T0.6']:.2f}/{r['T1.0']:.2f} K "
             f"(rigid: {ref['p50']:.3f}, {ref['S0.6']:.1f}/{ref['S1.0']:.1f}, {ref['T0.6']:.2f}/{ref['T1.0']:.2f})")
+    out("")
+    out("Narrowing next to broadening (same linear FWHM law, 1 GPa factor s), P50 in GPa and change against the rigid shift:")
+    for h in (2.0, 3.5, 5.0):
+        rg = res[(h, "rigid shift (published)")]
+        cells = [f"rigid {rg['p50']:.3f}"]
+        for lab, key in (("x0.75 rescaled", "width x0.75 at 1 GPa (linear, rescaled)"),
+                         ("x1.5 convolution", "width x1.5 at 1 GPa (linear), ΔS_t kept"),
+                         ("x1.5 rescaled", "width x1.5 at 1 GPa (linear, rescaled)"),
+                         ("x2 convolution", "width x2 at 1 GPa (linear), ΔS_t kept"),
+                         ("x2 rescaled", "width x2 at 1 GPa (linear, rescaled)")):
+            if (h, key) in res:
+                r = res[(h, key)]
+                cells.append(f"{lab} {r['p50']:.3f} ({r['p50']-rg['p50']:+.3f}; |ΔS_rev|(1) {r['S1.0']:.1f}, ΔT_rev(1) {r['T1.0']:.2f} K)")
+        out(f"   h = {h:g} K: " + "; ".join(cells))
+    out("")
+    return res
+
+
+# ---------------------------------------------------------------- (F) narrower ambient profile, both sets
+def section_F():
+    out("=" * 118)
+    out("(F) Narrower (or wider) ambient profile, absolute numbers for both source sets (rigid shift, cross-branch)")
+    out("=" * 118)
+    sets = {"Chaussy": dict(a=A, dS=DS_CAL, shift=0.0, hs=(2.0, 3.5, 5.0)),
+            "Browne": dict(a=7.41, dS=8.58, shift=287.0 - TPK, hs=(1.85,))}
+    out(f"Profile: the measured B1 excess rescaled about its peak by the factor s (FWHM = s x {W_PUB:.2f} K; ΔS_t kept), moved")
+    out(f"by +{287.0 - TPK:.2f} K for the Browne set (to 287 K, as in step 3); background B1; no slope curvature, no T_N spread.")
+    out("Chaussy: a = 9.0 K/GPa, ΔS_t 6.80 J/mol/K (103 J/kg/K), h = 2-5 K (central 3.5); Browne: a = 7.41 K/GPa, ΔS_t 8.58")
+    out(f"J/mol/K (130 J/kg/K), own h 1.85 K (central). Grids as in (B): P step {DP} GPa to {PGB[-1]:g} GPa.")
+    out("Columns: onset and P50 (GPa) with the closed form (h + W50)/a; |ΔS_rev| totals at 0.6 and 1 GPa (J/kg/K); ΔT_rev")
+    out("at 0.6 and 1 GPa (K).")
+    hdr = (f"{'set':>8s} {'h':>5s} {'width':>6s} {'FWHM':>5s} {'W50':>5s} | {'onset':>5s} {'P50':>5s} {'(h+W50)/a':>9s} | "
+           f"{'|ΔS_rev| 0.6':>12s} {'|ΔS_rev| 1':>10s} | {'ΔT_rev 0.6':>10s} {'ΔT_rev 1':>8s}")
+    res = {}
+    for nm, st in sets.items():
+        out("")
+        out(hdr)
+        for h in st["hs"]:
+            for sc in (1.0, 0.75, 0.5, 0.25):
+                ex = stretch(EX1, sc)
+                if st["shift"]:
+                    ex = np.interp(TF - st["shift"], TF, ex, left=0.0, right=0.0)
+                b = model(ex, BG1, h, st["dS"] / M, P_max=PGB[-1], a=st["a"])
+                f = np.array([np.abs(b.dS_rev_trans(TG, p)).max() for p in PGB]) / b.dS
+                w50 = w_shortest(TF, ex, 0.5)
+                r = dict(on=first_crossing(PGB, f, 0.01), p50=first_crossing(PGB, f, 0.5), W50=w50,
+                         cf=(h + w50) / st["a"])
+                for p in (0.6, 1.0):
+                    r[f"S{p}"] = np.abs(b.dS_rev_trans(TG, p) + b.lat(TG, p)).max()
+                    r[f"T{p}"] = dT_max(b.dT_rev(TGD, p))
+                res[(nm, h, sc)] = r
+                out(f"{nm:>8s} {h:5.2f} {'x' + format(sc, 'g'):>6s} {sc*W_PUB:5.2f} {w50:5.2f} | {fmt(r['on'], 3)} {fmt(r['p50'], 3)} "
+                    f"{r['cf']:9.3f} | {r['S0.6']:12.1f} {r['S1.0']:10.1f} | {r['T0.6']:10.2f} {r['T1.0']:8.2f}")
+    dev = [r["p50"] - r["cf"] for r in res.values()]
+    out(f"Check, P50 against (h + W50)/a: {min(dev):+.4f} to {max(dev):+.4f} GPa over {len(dev)} rows")
     out("")
     return res
 
@@ -643,6 +729,7 @@ def main():
     section_C()
     section_D()
     section_E()
+    section_F()
     out(baro.dt_stats_line())
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results/step9_sensitivity.txt").write_text("\n".join(lines) + "\n")

@@ -124,11 +124,12 @@ import figstyle as fs
 fig, ax = plt.subplots(figsize=(fs.HALF, 2.5))
 ax.fill_between(PG, H[0], H[2], color="tab:blue", alpha=0.3, lw=0); ax.plot(PG, H[1], color="tab:blue", label="hydrostatic $P$")
 B = bands["Chaussy"]["DSR"]
-# R1.8a: one tag for every uniaxial value (single-domain <110> Clausius–Clapeyron estimate).
-ax.fill_between(SG, B[1], B[3], color="tab:red", alpha=0.3, lw=0); ax.plot(SG, B[2], color="tab:red", label="uniaxial " r"$\sigma \parallel \langle 110\rangle$" "\n(single-domain est.)")
+# one tag for every uniaxial value (single-domain <110> Clausius–Clapeyron estimate).
+# The uniaxial median is dashed over its whole range, since no T_N(σ) has been measured at any stress.
+ax.fill_between(SG, B[1], B[3], color="tab:red", alpha=0.3, lw=0); ax.plot(SG, B[2], "--", color="tab:red", label="uniaxial " r"$\sigma \parallel \langle 110\rangle$" "\n(single-domain est.)")
 ax.axvline(0.6, color="gray", ls=":", lw=0.8)
 ax.set_xlim(0, 2.0); ax.set_xlabel("pressure or uniaxial stress (GPa)"); ax.set_ylabel(r"peak reversible $|\Delta S|$ (J kg$^{-1}$ K$^{-1}$)")
-# R1.12: measured T_N(P) range (hydrostatic only; no dT_N/dσ has been measured).
+# measured T_N(P) range (hydrostatic only; no dT_N/dσ has been measured).
 fs.measured_range(ax, text=r"$P$ extrapolated")
 ax.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="none", framealpha=1.0)
 fig.tight_layout(); fs.save(fig, ROOT / "figures/step6_uniaxial_vs_hydrostatic"); plt.close(fig)

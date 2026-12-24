@@ -18,7 +18,7 @@ abstract: >-
   a magnetic-field contrast, a
   Clausius-Clapeyron uniaxial-stress estimate, and a cross-material benchmark of barocaloric
   materials, and a structure figure rendered with OVITO. Code: MIT; data: CC BY 4.0.
-version: 1.3.0
+version: 1.3.1
 doi: 10.5281/zenodo.24441835
 date-released: 2026-12-24
 license: MIT
